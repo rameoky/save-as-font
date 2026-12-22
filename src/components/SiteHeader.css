@@ -10,7 +10,10 @@
   width: 100%;
   height: var(--header-height);
   padding: 0 var(--header-pad-x);
-  background-color: rgba(218, 218, 218, 0.96);
+  background-color: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(1rem);
+  -webkit-backdrop-filter: blur(1rem);
+  isolation: isolate;
   border-radius: var(--header-radius);
   overflow: hidden;
   font-family: var(--font-header);
@@ -194,12 +197,15 @@
   transform: translateY(-3px) rotate(-45deg);
 }
 
-/* Mobile dropdown drawer */
+/* Mobile dropdown drawer (matching Käik frosted glass) */
 .site-header__mobile-drawer {
   display: none;
   margin-top: 8px;
   padding: 16px 20px;
-  background-color: rgba(218, 218, 218, 0.96);
+  background-color: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(1rem);
+  -webkit-backdrop-filter: blur(1rem);
+  isolation: isolate;
   border-radius: var(--header-radius);
   font-family: var(--font-header);
   font-weight: 700;

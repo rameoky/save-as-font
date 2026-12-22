@@ -29,7 +29,7 @@ description: Editorial, design-system, licensing, audio, 3D-booklet, and WebGL g
 ## 5. Interactive UX & Performance
 - Interactive builders: support live-reactive drag reordering (no decorative handle icon; left = higher layer) and atomic `Cmd+Z` undo snapshots (do not push per-pixel color-picker drag frames onto undo history).
 - Gate global `pointermove` listeners and `requestAnimationFrame` loops with `IntersectionObserver` so off-screen/settled components idle at `0 fps`.
-- Never place `backdrop-filter: blur(...)` over a live WebGL `<canvas>`; prefer opaque WebGL buffers (`alpha: false`), capped DPR (`<= 1.25–1.5`), back-face culling (`FrontSide`), and worker-baked heavy procedural geometry/displacement.
+- Never place `backdrop-filter: blur(...)` on HUD overlays pinned inside live WebGL stages (e.g. `HyphaTester`); keep `SiteHeader`'s Käik frosted glass bar (`backdrop-filter: blur(1rem)`) intact. Prefer opaque WebGL buffers (`alpha: false`), capped DPR (`<= 1.25–1.5`), back-face culling (`FrontSide`), and worker-baked heavy procedural geometry/displacement.
 
 ## 6. Verification
 - Run `npm run typecheck && npm run build` inside `longread/`.
