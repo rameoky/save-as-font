@@ -1,0 +1,54 @@
+.paperback3d {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.paperback3d__shadow {
+  position: absolute;
+  inset: 6% 8% 3% 8%;
+  border-radius: 18px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(22, 18, 16, 0.22) 0%,
+    rgba(22, 18, 16, 0.09) 52%,
+    transparent 76%
+  );
+  filter: blur(20px);
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.paperback3d__viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.paperback3d__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.paperback3d__canvas {
+  position: absolute;
+  inset: -16% -22%;
+  width: 144%;
+  height: 132%;
+  display: block;
+  pointer-events: none;
+}
+
+.paperback3d__viewport:focus-visible {
+  outline: 2px solid var(--text-brand-strong);
+  outline-offset: 4px;
+  border-radius: 10px;
+}

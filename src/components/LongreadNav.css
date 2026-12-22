@@ -1,0 +1,144 @@
+.longread-nav {
+  position: fixed;
+  top: max(50%, 340px);
+  right: 20px;
+  transform: translate3d(0, -50%, 0);
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  padding: 8px 0;
+  font-family: var(--font-nav);
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+  pointer-events: none;
+  z-index: var(--z-nav);
+}
+
+/* Right-anchored rotary fan of 5 chapters */
+.longread-nav__chapters {
+  position: relative;
+  width: 68px;
+  height: 112px;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.longread-nav__chapter-btn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  margin: 0;
+  padding: 3px 2px 3px 8px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+  transform-origin: right center;
+  color: var(--text-nav);
+  font-weight: 500;
+  font-variation-settings: 'wght' 500;
+  outline-offset: 3px;
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    font-variation-settings 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-weight 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms ease,
+    opacity 300ms ease;
+}
+
+.longread-nav__chapter-btn:hover {
+  color: #555555;
+  font-weight: 660;
+  font-variation-settings: 'wght' 660;
+}
+
+.longread-nav__chapter-btn.is-active {
+  color: var(--text-brand-strong);
+  font-weight: 800;
+  font-variation-settings: 'wght' 800;
+}
+
+.longread-nav__chapter-btn:focus-visible,
+.longread-nav__item-btn:focus-visible {
+  outline: 2px solid var(--text-brand-strong);
+  border-radius: 4px;
+}
+
+/* Left-side vertical carousel of active chapter's cases — revealed only on active tab hover */
+.longread-nav__items {
+  position: relative;
+  width: 185px;
+  height: 72px;
+  margin-right: 0;
+  padding-right: 6px;
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.longread-nav__items.is-revealed {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.longread-nav__item-btn {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  margin: 0;
+  padding: 2px 2px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+  cursor: pointer;
+  transform-origin: right center;
+  color: var(--text-nav);
+  font-weight: 500;
+  font-variation-settings: 'wght' 500;
+  outline-offset: 3px;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-variation-settings 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-weight 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms ease,
+    opacity 280ms ease;
+}
+
+.longread-nav__item-btn:hover {
+  color: #555555;
+  font-weight: 660;
+  font-variation-settings: 'wght' 660;
+}
+
+.longread-nav__item-btn.is-active {
+  color: var(--text-brand-strong);
+  font-weight: 800;
+  font-variation-settings: 'wght' 800;
+}
+
+.longread-nav__item-btn.is-hidden {
+  pointer-events: none;
+}
+
+@media (max-width: 920px) {
+  .longread-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .longread-nav__chapter-btn,
+  .longread-nav__item-btn {
+    transition: none;
+  }
+}

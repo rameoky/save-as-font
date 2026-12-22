@@ -1,0 +1,290 @@
+/* ==========================================================================
+   SAVE AS FONT — 26 EXPERIMENTAL TITLE FONT FAMILIES (@font-face)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Title-BDGeminis';
+  src: url('/fonts/title/BD-Geminis.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-CMC7';
+  src: url('/fonts/title/Cmc7.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-ExposureVAR';
+  src: url('/fonts/title/ExposureTrialVAR.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-ExposureItalicVAR';
+  src: url('/fonts/title/ExposureTrialVAR-Italic.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-FungalVF';
+  src: url('/fonts/title/FungalVF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-BeowolfR20';
+  src: url('/fonts/title/LTRBeowolf-R20.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-BeowolfR21';
+  src: url('/fonts/title/LTRBeowolf-R21.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-BeowolfR22';
+  src: url('/fonts/title/LTRBeowolf-R22.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-BeowolfR23';
+  src: url('/fonts/title/LTRBeowolf-R23.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-BeowolfR24';
+  src: url('/fonts/title/LTRBeowolf-R24.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Menschenalphabet';
+  src: url('/fonts/title/Menschenalphabet.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Metropolitaines';
+  src: url('/fonts/title/Metropolitaines-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-OcclusionY0';
+  src: url('/fonts/title/OcclusionGrotesque-Year0.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-OcclusionY1';
+  src: url('/fonts/title/OcclusionGrotesque-Year1.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-OcclusionY2';
+  src: url('/fonts/title/OcclusionGrotesque-Year2.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-OcclusionY3';
+  src: url('/fonts/title/OcclusionGrotesque-Year3.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-OcclusionY4';
+  src: url('/fonts/title/OcclusionGrotesque-Year4.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Pinewood';
+  src: url('/fonts/title/Pinewood.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-PingPong';
+  src: url('/fonts/title/PingPong-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-OuvrieresGX';
+  src: url('/fonts/title/OuvrieresGX.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Data70';
+  src: url('/fonts/title/Data70.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Venice';
+  src: url('/fonts/title/Venice.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Segmentor01';
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-01VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Segmentor02';
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-02VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Segmentor03';
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-03VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Segmentor04';
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-04VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Segmentor05';
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-05VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-LettresFantastiques';
+  src: url('/fonts/title/LettresFantastiques-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-ChampFleury';
+  src: url('/fonts/title/ChampFleury-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Architectonisches';
+  src: url('/fonts/title/ArchitectonischesAlphabet.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-AlphabetDiabolique';
+  src: url('/fonts/title/AlphabetDiabolique.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-KaikBerlin';
+  src: url('/fonts/title/KaikBerlin-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Title-Phono';
+  src: url('/fonts/title/Phono-VF.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* History xsTRIAL — 21 composable modular layers */
+@font-face { font-family: 'Title-History01'; src: url('/fonts/title/HistoryxsTRIAL-01-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History02'; src: url('/fonts/title/HistoryxsTRIAL-02-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History03'; src: url('/fonts/title/HistoryxsTRIAL-03-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History04'; src: url('/fonts/title/HistoryxsTRIAL-04-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History05'; src: url('/fonts/title/HistoryxsTRIAL-05-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History06'; src: url('/fonts/title/HistoryxsTRIAL-06-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History07'; src: url('/fonts/title/HistoryxsTRIAL-07-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History08'; src: url('/fonts/title/HistoryxsTRIAL-08-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History09'; src: url('/fonts/title/HistoryxsTRIAL-09-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History10'; src: url('/fonts/title/HistoryxsTRIAL-10-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History11'; src: url('/fonts/title/HistoryxsTRIAL-11-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History12'; src: url('/fonts/title/HistoryxsTRIAL-12-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History13'; src: url('/fonts/title/HistoryxsTRIAL-13-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History14'; src: url('/fonts/title/HistoryxsTRIAL-14-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History15'; src: url('/fonts/title/HistoryxsTRIAL-15-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History16'; src: url('/fonts/title/HistoryxsTRIAL-16-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History17'; src: url('/fonts/title/HistoryxsTRIAL-17-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History18'; src: url('/fonts/title/HistoryxsTRIAL-18-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History19'; src: url('/fonts/title/HistoryxsTRIAL-19-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History20'; src: url('/fonts/title/HistoryxsTRIAL-20-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Title-History21'; src: url('/fonts/title/HistoryxsTRIAL-21-v2.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }

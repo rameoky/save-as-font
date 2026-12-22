@@ -1,0 +1,84 @@
+.expandable-video__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #141414;
+  cursor: zoom-in;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.expandable-video__btn:active {
+  transform: scale(0.985);
+}
+
+.expandable-video__btn.is-expanded {
+  cursor: zoom-out;
+}
+
+.expandable-video__btn:focus-visible {
+  outline: 2px solid var(--text-brand-strong);
+  outline-offset: 4px;
+}
+
+.expandable-video__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: #141414;
+  pointer-events: none;
+}
+
+.expandable-video__iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: #141414;
+  pointer-events: none;
+}
+
+/* Fixed 32×32 circular mute/unmute toggle rendered OUTSIDE the scaled frame */
+.expandable-video__sound-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background-color: #efefef;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 160ms ease;
+}
+
+.expandable-video__sound-btn:hover {
+  background-color: #ffffff;
+}
+
+.expandable-video__sound-btn:active {
+  transform: scale(0.94);
+}
+
+.expandable-video__sound-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expandable-video__btn,
+  .expandable-video__sound-btn {
+    transition: none;
+  }
+}

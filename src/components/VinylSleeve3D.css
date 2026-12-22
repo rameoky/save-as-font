@@ -1,0 +1,108 @@
+.vinyl3d {
+  position: relative;
+  width: 100%;
+}
+
+/* Zero-height probe mirroring the editorial 452fr / 658fr grid */
+.vinyl3d__probe-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 452fr) minmax(0, 658fr);
+  column-gap: 30px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.vinyl3d__probe-col {
+  grid-column: 2;
+  height: 0;
+}
+
+.vinyl3d__stage-row {
+  position: relative;
+  width: 100%;
+}
+
+/* Vertical editorial descriptor sits BELOW the 3D vinyl canvas so swinging wings naturally pass over it */
+.vinyl3d__descriptor {
+  position: absolute;
+  right: calc(100% + 10px);
+  bottom: 12px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  font-variation-settings: 'wght' 500;
+  line-height: 1.25;
+  color: var(--text-nav);
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  user-select: text;
+  pointer-events: auto;
+  will-change: transform;
+  z-index: 0;
+}
+
+.vinyl3d__viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 2.02 / 1;
+  overflow: visible;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vinyl3d__viewport:focus-visible {
+  outline: 2px solid var(--text-brand-strong);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+/* Soft grounded contact shadow matching Book3D / HeightMapTilt */
+.vinyl3d__shadow {
+  position: absolute;
+  inset: 10% 4% 2% 4%;
+  border-radius: 20px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 18, 12, 0.2) 0%,
+    rgba(24, 18, 12, 0.08) 52%,
+    transparent 76%
+  );
+  filter: blur(20px);
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Oversized transparent WebGL canvas so 180-degree folding boards never clip */
+.vinyl3d__canvas {
+  position: absolute;
+  inset: -18% -10%;
+  width: 120%;
+  height: 136%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 920px) {
+  .vinyl3d__probe-grid {
+    display: none;
+  }
+
+  .vinyl3d__descriptor {
+    position: static;
+    writing-mode: horizontal-tb;
+    transform: none !important;
+    white-space: normal;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+}

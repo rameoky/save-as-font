@@ -1,0 +1,84 @@
+.expandable-media {
+  position: relative;
+  width: 100%;
+}
+
+/*
+ * Zero-height CSS grid probe mirroring the exact editorial 452fr / 658fr split,
+ * so collapsed left/width coordinates automatically match every viewport size.
+ */
+.expandable-media__probe-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 452fr) minmax(0, 658fr);
+  column-gap: 30px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.expandable-media__probe-col {
+  grid-column: 2;
+  height: 0;
+}
+
+.expandable-media__stage {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.expandable-media__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: top left;
+  will-change: transform;
+}
+
+/* Clickable image trigger style for standard editorial spreads */
+.expandable-media__img-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.expandable-media__img-btn:active {
+  transform: scale(0.982);
+}
+
+.expandable-media__img-btn.is-expanded {
+  cursor: zoom-out;
+}
+
+.expandable-media__img-btn:focus-visible {
+  outline: 2px solid var(--text-brand-strong);
+  outline-offset: 4px;
+}
+
+@media (max-width: 920px) {
+  .expandable-media__probe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expandable-media__probe-col {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expandable-media__img-btn {
+    transition: none;
+  }
+}

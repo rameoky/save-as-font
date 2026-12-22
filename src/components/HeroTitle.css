@@ -1,0 +1,160 @@
+.hero-title {
+  position: relative;
+  width: 100%;
+  padding-top: clamp(8px, 1.4vw, 16px);
+  padding-bottom: clamp(12px, 1.8vw, 22px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-title__stage {
+  --title-base-size: clamp(48px, 14.5vw, 174px);
+  position: relative;
+  width: 100%;
+  height: calc(var(--title-base-size) * 0.96);
+  overflow: visible;
+  cursor: pointer;
+}
+
+.hero-title__heading {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  font-size: 0;
+  line-height: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-title__line {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--text-ink);
+  font-size: var(--title-base-size);
+  line-height: 0;
+}
+
+/*
+ * Each letter owns an absolutely positioned slot anchored to top: 0 and an
+ * immutable baseline strut (0.86em). Horizontal positions glide smoothly via
+ * GPU-accelerated translate3d whenever neighboring letter widths change.
+ */
+.hero-title__slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  overflow: visible;
+  transform-origin: left top;
+  will-change: transform;
+}
+
+.hero-title__line[data-animate-x='true'] .hero-title__slot {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Generous invisible hover hit-area covering full glyph height (prevents flicker on open strokes) */
+.hero-title__slot::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+  z-index: 0;
+}
+
+/*
+ * Cell-local baseline strut: guarantees every single letter's alphabetic baseline
+ * stays locked at an exact constant Y = 0.86em regardless of font metrics.
+ */
+.hero-title__cell-strut {
+  display: inline-block;
+  width: 0;
+  height: 0.86em;
+  flex: 0 0 0;
+  pointer-events: none;
+}
+
+.hero-title__glyph {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+  vertical-align: baseline;
+  white-space: nowrap;
+  font-kerning: normal;
+  text-rendering: geometricPrecision;
+}
+
+/* Exact subpixel-registered layer stack for History xsTRIAL */
+.hero-title__layers {
+  display: inline-grid;
+  align-items: baseline;
+  justify-items: start;
+  line-height: 0;
+}
+
+.hero-title__layer {
+  grid-area: 1 / 1;
+  display: inline-block;
+  line-height: 0;
+}
+
+.hero-title__slot--last {
+  left: auto;
+  right: 0;
+  transform-origin: right top;
+}
+
+/* Floating dissolve font-name pill following the cursor while hovering over a letter */
+.hero-title__cursor-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor-badge);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--bg-header);
+  border-radius: var(--header-radius);
+  font-family: var(--font-header);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 190ms ease;
+  will-change: transform, opacity;
+}
+
+.hero-title__cursor-badge.is-visible {
+  opacity: 1;
+}
+
+.hero-title__badge-family {
+  color: var(--text-brand-strong);
+}
+
+.hero-title__badge-cut {
+  color: var(--text-nav);
+}
+
+@media (max-width: 860px) {
+  .hero-title__cursor-badge {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title__line[data-animate-x='true'] .hero-title__slot {
+    transition: none;
+  }
+}

@@ -1,0 +1,86 @@
+.height-tilt {
+  position: relative;
+  width: 100%;
+  cursor: zoom-in;
+  outline-offset: 6px;
+}
+
+.height-tilt.is-expanded {
+  cursor: zoom-out;
+}
+
+.height-tilt:focus-visible {
+  outline: 2px solid var(--text-brand-strong);
+  border-radius: 6px;
+}
+
+/*
+ * Tactile press-in wrapper WITHOUT preserve-3d so `.height-tilt__plane` (z-index: 1)
+ * always composites strictly above `.height-tilt__shadow` (z-index: 0), permanently
+ * preventing 3D z-buffer diagonal intersection clipping when tilting.
+ */
+.height-tilt__press {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.height-tilt.is-pressed .height-tilt__press {
+  transform: scale(0.972);
+}
+
+.height-tilt__shadow {
+  position: absolute;
+  inset: 7% 6% 4% 6%;
+  border-radius: 14px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(28, 22, 16, 0.22) 0%,
+    rgba(28, 22, 16, 0.1) 55%,
+    rgba(28, 22, 16, 0) 78%
+  );
+  filter: blur(18px);
+  transform: translate3d(0, 14px, 0);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.height-tilt__plane {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.height-tilt__fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 220ms ease;
+}
+
+.height-tilt__fallback.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.height-tilt__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.height-tilt__canvas.is-ready {
+  opacity: 1;
+}

@@ -1,0 +1,142 @@
+@font-face {
+  font-family: 'Helvetica Rounded';
+  src: url('/fonts/HelveticaRounded-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito Variable';
+  src: url('/fonts/Nunito-Variable.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito Variable';
+  src: url('/fonts/Nunito-VariableItalic.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Palette (Figma Frame 3 / Frame 4) */
+  --bg-page: #f3f3f3;
+  --bg-header: #dadada;
+  --bg-header-hover: #d0d0d0;
+  --text-brand-strong: #363636;
+  --text-nav: #838383;
+  --text-ink: #000000;
+
+  /* Typography */
+  --font-header: 'Helvetica Rounded', 'SF Pro Rounded', ui-rounded, 'Helvetica Neue', Arial, sans-serif;
+  --font-nav: 'Nunito Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Nunito Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Layout & Spacing (1200px design base, fluid responsive) */
+  --page-gutter: clamp(16px, 2.5vw, 30px);
+  --page-top-offset: clamp(16px, 2.5vw, 30px);
+  --header-height: 48px;
+  --header-radius: 8px;
+  --header-pad-x: 24px;
+  --header-pad-y: 13px;
+  --header-nav-gap: 30px;
+  --header-font-size: 18px;
+
+  /* Unified Border-Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Unified Z-Index Layers */
+  --z-nav: 40;
+  --z-header: 50;
+  --z-cursor-badge: 65;
+  --z-drag-ghost: 9999;
+
+  /* Interactive Card Surface Tokens (shared by TypeTester & SuperVelozBuilder) */
+  --tt-bg: #ffffff;
+  --tt-fg: var(--text-brand-strong);
+  --tt-specimen: #111111;
+  --tt-muted: var(--text-nav);
+  --tt-pill-bg: #eaeaea;
+  --tt-pill-fg: #626262;
+  --tt-pill-hover: #dedede;
+  --tt-track: #e6e6e6;
+  --tt-slider-fill: rgba(54, 54, 54, 0.34);
+  --tt-slider-fill-active: var(--text-brand-strong);
+  --tt-thumb-halo: rgba(54, 54, 54, 0.09);
+  --tt-btn-bg: var(--text-brand-strong);
+  --tt-btn-fg: #ffffff;
+  --tt-btn-hover: #1d1d1d;
+  --tt-border: rgba(0, 0, 0, 0.055);
+
+  /* Motion */
+  --transition-fast: 160ms ease;
+}
+
+.type-tester.is-dark,
+.svb.is-dark,
+.hb.is-dark,
+.occ-timeline.is-dark,
+.gt.is-dark,
+.ph.is-dark,
+.hy.is-dark,
+.st.is-dark,
+.pht.is-dark,
+.sg.is-dark,
+.kc.is-dark,
+.archival-card.is-dark {
+  --tt-bg: #141414;
+  --tt-fg: #f2f2f2;
+  --tt-specimen: #ffffff;
+  --tt-muted: #8c8c8c;
+  --tt-pill-bg: #242424;
+  --tt-pill-fg: #b8b8b8;
+  --tt-pill-hover: #303030;
+  --tt-track: #2a2a2a;
+  --tt-slider-fill: rgba(242, 242, 242, 0.36);
+  --tt-slider-fill-active: #f2f2f2;
+  --tt-thumb-halo: rgba(255, 255, 255, 0.14);
+  --tt-btn-bg: #f2f2f2;
+  --tt-btn-fg: #141414;
+  --tt-btn-hover: #ffffff;
+  --tt-border: rgba(255, 255, 255, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}

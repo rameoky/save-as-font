@@ -1,0 +1,372 @@
+.gt {
+  --gt-surface: #f7f7f7;
+  --gt-surface-hover: #efefef;
+  --gt-guide: rgba(0, 0, 0, 0.1);
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.2vw, 26px);
+  background-color: var(--tt-bg);
+  color: var(--tt-fg);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--tt-border);
+  font-family: var(--font-body);
+  transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+}
+
+.gt.is-dark {
+  --gt-surface: #1c1c1c;
+  --gt-surface-hover: #262626;
+  --gt-guide: rgba(255, 255, 255, 0.1);
+}
+
+/* Top Bar — mirrors TypeTester & builder cards */
+.gt__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gt__identity {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gt__name {
+  font-size: 18px;
+  font-weight: 800;
+  font-variation-settings: 'wght' 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--tt-fg);
+}
+
+.gt__author {
+  font-size: 18px;
+  font-weight: 600;
+  font-variation-settings: 'wght' 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--tt-muted);
+}
+
+.gt__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gt__meter-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gt-surface);
+  border: 1px solid var(--tt-border);
+}
+
+.gt__meter-canvas {
+  display: block;
+  width: 64px;
+  height: 18px;
+}
+
+.gt__meter-val {
+  min-width: 30px;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tt-fg);
+}
+
+.gt__theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--tt-pill-bg);
+  color: var(--tt-fg);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.gt__theme-btn:hover {
+  background-color: var(--tt-pill-hover);
+}
+
+.gt__theme-btn:active {
+  transform: scale(0.94);
+}
+
+/* Audio Source & Wave Style Bar */
+.gt__audio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gt__bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gt__pill-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gt-surface);
+  border: 1px solid var(--tt-border);
+  flex-wrap: wrap;
+}
+
+.gt__pill-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--tt-pill-fg);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.gt__pill-tab:hover:not(.is-active) {
+  background-color: var(--tt-pill-bg);
+  color: var(--tt-fg);
+}
+
+.gt__pill-tab.is-active {
+  background-color: var(--tt-btn-bg);
+  color: var(--tt-btn-fg);
+}
+
+.gt__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+  animation: gt-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes gt-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+.gt__error-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--tt-pill-bg);
+  color: var(--tt-fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Editable Vector Specimen Stage */
+.gt__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 180px;
+  padding: clamp(24px, 3.2vw, 44px) clamp(18px, 2.2vw, 28px);
+  border-radius: var(--radius-lg);
+  background-color: var(--gt-surface);
+  border: 1px solid var(--tt-border);
+  cursor: text;
+  overflow: hidden;
+}
+
+.gt__hidden-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.gt__specimen {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: 18px;
+  width: 100%;
+  color: var(--tt-specimen);
+}
+
+.gt__stage-status {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tt-muted);
+}
+
+.gt__glyph {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.gt__glyph-svg {
+  display: block;
+  overflow: visible;
+}
+
+.gt__space {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.gt__caret {
+  display: inline-block;
+  width: 2.5px;
+  margin-inline: 2px;
+  border-radius: 1.5px;
+  background-color: var(--tt-specimen);
+  animation: type-tester-caret-blink 1.05s step-end infinite;
+  flex-shrink: 0;
+}
+
+.gt__caret.is-solid {
+  animation: none;
+  opacity: 1;
+}
+
+/* Footer — matches TypeTester / SuperVelozBuilder / HistoryBuilder */
+.gt__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--tt-border);
+}
+
+.gt__controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.gt__slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 126px;
+}
+
+.gt__slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variation-settings: 'wght' 600;
+  letter-spacing: -0.02em;
+  color: var(--tt-muted);
+}
+
+.gt__slider-val {
+  color: var(--tt-fg);
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gt__reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--tt-pill-bg);
+  color: var(--tt-pill-fg);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.gt__reset-btn:hover {
+  background-color: var(--tt-pill-hover);
+  color: var(--tt-fg);
+}
+
+.gt__reset-btn:active {
+  transform: rotate(-45deg) scale(0.94);
+}
+
+.gt__theme-btn:focus-visible,
+.gt__pill-tab:focus-visible,
+.gt__reset-btn:focus-visible {
+  outline: 2px solid var(--tt-fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .gt__controls {
+    width: 100%;
+    margin-left: 0;
+    gap: 14px;
+  }
+
+  .gt__slider-group {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt__live-dot,
+  .gt__caret {
+    animation: none;
+  }
+}
