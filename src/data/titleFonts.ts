@@ -507,6 +507,62 @@ export const ALL_PRELOAD_FONT_FAMILIES: string[] = [
   ...Array.from({ length: 21 }, (_, i) => `Title-History${String(i + 1).padStart(2, '0')}`),
 ];
 
+/** Maps each title CSS font-family to its .woff2 path under /fonts/title/ */
+export const TITLE_FONT_FILE_MAP: Record<string, string> = {
+  'Title-BDGeminis': '/fonts/title/BD-Geminis.woff2',
+  'Title-CMC7': '/fonts/title/Cmc7.woff2',
+  'Title-ExposureVAR': '/fonts/title/ExposureTrialVAR.woff2',
+  'Title-ExposureItalicVAR': '/fonts/title/ExposureTrialVAR-Italic.woff2',
+  'Title-FungalVF': '/fonts/title/FungalVF.woff2',
+  'Title-BeowolfR20': '/fonts/title/LTRBeowolf-R20.woff2',
+  'Title-BeowolfR21': '/fonts/title/LTRBeowolf-R21.woff2',
+  'Title-BeowolfR22': '/fonts/title/LTRBeowolf-R22.woff2',
+  'Title-BeowolfR23': '/fonts/title/LTRBeowolf-R23.woff2',
+  'Title-BeowolfR24': '/fonts/title/LTRBeowolf-R24.woff2',
+  'Title-Menschenalphabet': '/fonts/title/Menschenalphabet.woff2',
+  'Title-Metropolitaines': '/fonts/title/Metropolitaines-Regular.woff2',
+  'Title-OcclusionY0': '/fonts/title/OcclusionGrotesque-Year0.woff2',
+  'Title-OcclusionY1': '/fonts/title/OcclusionGrotesque-Year1.woff2',
+  'Title-OcclusionY2': '/fonts/title/OcclusionGrotesque-Year2.woff2',
+  'Title-OcclusionY3': '/fonts/title/OcclusionGrotesque-Year3.woff2',
+  'Title-OcclusionY4': '/fonts/title/OcclusionGrotesque-Year4.woff2',
+  'Title-Pinewood': '/fonts/title/Pinewood.woff2',
+  'Title-PingPong': '/fonts/title/PingPong-Regular.woff2',
+  'Title-OuvrieresGX': '/fonts/title/OuvrieresGX.woff2',
+  'Title-Data70': '/fonts/title/Data70.woff2',
+  'Title-Venice': '/fonts/title/Venice.woff2',
+  'Title-Segmentor01': '/fonts/title/TRIAL-PlainText-Segmentor-01VF.woff2',
+  'Title-Segmentor02': '/fonts/title/TRIAL-PlainText-Segmentor-02VF.woff2',
+  'Title-Segmentor03': '/fonts/title/TRIAL-PlainText-Segmentor-03VF.woff2',
+  'Title-Segmentor04': '/fonts/title/TRIAL-PlainText-Segmentor-04VF.woff2',
+  'Title-Segmentor05': '/fonts/title/TRIAL-PlainText-Segmentor-05VF.woff2',
+  'Title-LettresFantastiques': '/fonts/title/LettresFantastiques-Regular.woff2',
+  'Title-ChampFleury': '/fonts/title/ChampFleury-Regular.woff2',
+  'Title-Architectonisches': '/fonts/title/ArchitectonischesAlphabet.woff2',
+  'Title-AlphabetDiabolique': '/fonts/title/AlphabetDiabolique.woff2',
+  'Title-KaikBerlin': '/fonts/title/KaikBerlin-Regular.woff2',
+  ...Object.fromEntries(
+    Array.from({ length: 21 }, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return [`Title-History${n}`, `/fonts/title/HistoryxsTRIAL-${n}-v2.woff2`];
+    }),
+  ),
+};
+
+/**
+ * Normalizes any custom character for a specific font cut so fonts that only
+ * carry lowercase glyphs (e.g. Occlusion Grotesque) or require overrides render cleanly.
+ */
+export function normalizeCharForCut(cut: FontCutSpec, ch: string): string {
+  if (cut.charOverrides && ch in cut.charOverrides) {
+    return cut.charOverrides[ch] ?? ch;
+  }
+  if (cut.familyGroup === 'Occlusion Grotesque' && /^[A-Z]$/.test(ch)) {
+    return ch.toLowerCase();
+  }
+  return ch;
+}
+
 export interface TitleToken {
   type: 'letter' | 'space';
   char: string;

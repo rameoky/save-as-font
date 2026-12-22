@@ -44,5 +44,11 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
+    rollupOptions: {
+      input: {
+        main: new URL('./index.html', import.meta.url).pathname,
+        cover: new URL('./cover.html', import.meta.url).pathname,
+      },
+    },
   },
 });
