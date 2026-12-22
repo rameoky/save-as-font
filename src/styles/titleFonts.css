@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'Title-BDGeminis';
-  src: url('/fonts/title/BD-Geminis.otf') format('opentype');
+  src: url('/fonts/title/BD-Geminis.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: 'Title-CMC7';
-  src: url('/fonts/title/Cmc7.ttf') format('truetype');
+  src: url('/fonts/title/Cmc7.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: 'Title-ExposureVAR';
-  src: url('/fonts/title/ExposureTrialVAR.ttf') format('truetype');
+  src: url('/fonts/title/ExposureTrialVAR.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,7 @@
 
 @font-face {
   font-family: 'Title-ExposureItalicVAR';
-  src: url('/fonts/title/ExposureTrialVAR-Italic.ttf') format('truetype');
+  src: url('/fonts/title/ExposureTrialVAR-Italic.woff2') format('woff2');
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
@@ -36,7 +36,7 @@
 
 @font-face {
   font-family: 'Title-FungalVF';
-  src: url('/fonts/title/FungalVF.ttf') format('truetype');
+  src: url('/fonts/title/FungalVF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -84,7 +84,7 @@
 
 @font-face {
   font-family: 'Title-Menschenalphabet';
-  src: url('/fonts/title/Menschenalphabet.otf') format('opentype');
+  src: url('/fonts/title/Menschenalphabet.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -92,7 +92,7 @@
 
 @font-face {
   font-family: 'Title-Metropolitaines';
-  src: url('/fonts/title/Metropolitaines-Regular.otf') format('opentype');
+  src: url('/fonts/title/Metropolitaines-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -100,7 +100,7 @@
 
 @font-face {
   font-family: 'Title-OcclusionY0';
-  src: url('/fonts/title/OcclusionGrotesque-Year0.ttf') format('truetype');
+  src: url('/fonts/title/OcclusionGrotesque-Year0.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -108,7 +108,7 @@
 
 @font-face {
   font-family: 'Title-OcclusionY1';
-  src: url('/fonts/title/OcclusionGrotesque-Year1.ttf') format('truetype');
+  src: url('/fonts/title/OcclusionGrotesque-Year1.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -116,7 +116,7 @@
 
 @font-face {
   font-family: 'Title-OcclusionY2';
-  src: url('/fonts/title/OcclusionGrotesque-Year2.ttf') format('truetype');
+  src: url('/fonts/title/OcclusionGrotesque-Year2.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -124,7 +124,7 @@
 
 @font-face {
   font-family: 'Title-OcclusionY3';
-  src: url('/fonts/title/OcclusionGrotesque-Year3.ttf') format('truetype');
+  src: url('/fonts/title/OcclusionGrotesque-Year3.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -132,7 +132,7 @@
 
 @font-face {
   font-family: 'Title-OcclusionY4';
-  src: url('/fonts/title/OcclusionGrotesque-Year4.ttf') format('truetype');
+  src: url('/fonts/title/OcclusionGrotesque-Year4.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -140,7 +140,7 @@
 
 @font-face {
   font-family: 'Title-Pinewood';
-  src: url('/fonts/title/Pinewood.ttf') format('truetype');
+  src: url('/fonts/title/Pinewood.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -148,7 +148,7 @@
 
 @font-face {
   font-family: 'Title-PingPong';
-  src: url('/fonts/title/PingPong-Regular.otf') format('opentype');
+  src: url('/fonts/title/PingPong-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -156,7 +156,7 @@
 
 @font-face {
   font-family: 'Title-OuvrieresGX';
-  src: url('/fonts/title/OuvrieresGX.ttf') format('truetype');
+  src: url('/fonts/title/OuvrieresGX.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -164,7 +164,7 @@
 
 @font-face {
   font-family: 'Title-Data70';
-  src: url('/fonts/title/Data70.ttf') format('truetype');
+  src: url('/fonts/title/Data70.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -172,7 +172,7 @@
 
 @font-face {
   font-family: 'Title-Venice';
-  src: url('/fonts/title/Venice.otf') format('opentype');
+  src: url('/fonts/title/Venice.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -180,7 +180,7 @@
 
 @font-face {
   font-family: 'Title-Segmentor01';
-  src: url('/fonts/title/TRIAL-PlainText-Segmentor-01VF.ttf') format('truetype');
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-01VF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -188,7 +188,7 @@
 
 @font-face {
   font-family: 'Title-Segmentor02';
-  src: url('/fonts/title/TRIAL-PlainText-Segmentor-02VF.ttf') format('truetype');
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-02VF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -196,7 +196,7 @@
 
 @font-face {
   font-family: 'Title-Segmentor03';
-  src: url('/fonts/title/TRIAL-PlainText-Segmentor-03VF.ttf') format('truetype');
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-03VF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -204,7 +204,7 @@
 
 @font-face {
   font-family: 'Title-Segmentor04';
-  src: url('/fonts/title/TRIAL-PlainText-Segmentor-04VF.ttf') format('truetype');
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-04VF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -212,7 +212,7 @@
 
 @font-face {
   font-family: 'Title-Segmentor05';
-  src: url('/fonts/title/TRIAL-PlainText-Segmentor-05VF.ttf') format('truetype');
+  src: url('/fonts/title/TRIAL-PlainText-Segmentor-05VF.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -220,7 +220,7 @@
 
 @font-face {
   font-family: 'Title-LettresFantastiques';
-  src: url('/fonts/title/LettresFantastiques-Regular.otf') format('opentype');
+  src: url('/fonts/title/LettresFantastiques-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -228,7 +228,7 @@
 
 @font-face {
   font-family: 'Title-ChampFleury';
-  src: url('/fonts/title/ChampFleury-Regular.otf') format('opentype');
+  src: url('/fonts/title/ChampFleury-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -236,7 +236,7 @@
 
 @font-face {
   font-family: 'Title-Architectonisches';
-  src: url('/fonts/title/ArchitectonischesAlphabet.otf') format('opentype');
+  src: url('/fonts/title/ArchitectonischesAlphabet.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -244,7 +244,7 @@
 
 @font-face {
   font-family: 'Title-AlphabetDiabolique';
-  src: url('/fonts/title/AlphabetDiabolique.otf') format('opentype');
+  src: url('/fonts/title/AlphabetDiabolique.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -252,7 +252,7 @@
 
 @font-face {
   font-family: 'Title-KaikBerlin';
-  src: url('/fonts/title/KaikBerlin-Regular.otf') format('opentype');
+  src: url('/fonts/title/KaikBerlin-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import './SegmentorTester.css';
 
 type TesterMode = 'pads' | 'sliders';
@@ -616,12 +617,19 @@ export function SegmentorTester() {
   const activeStyle = SEGMENTOR_STYLES[styleIndex] ?? SEGMENTOR_STYLES[DEFAULT_STYLE_INDEX];
   const activeAxes = mode === 'pads' ? padValues : sliderValues;
 
+  const fontEnabled = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'initial',
+    once: true,
+    unlockOnHeroAll: true,
+  });
+
   const fontVariationSettings = SEGMENTOR_PADS.map(
     (pad, idx) => `"${pad.axis}" ${activeAxes[idx] ?? 0}`,
   ).join(', ');
 
   const specimenStyle: CSSProperties = {
-    fontFamily: activeStyle.cssFamily,
+    fontFamily: fontEnabled ? activeStyle.cssFamily : 'var(--font-body)',
     fontSize: `${fontSize}px`,
     letterSpacing: `${tracking}em`,
     fontVariationSettings,

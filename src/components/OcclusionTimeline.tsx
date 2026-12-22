@@ -1,4 +1,5 @@
-import { useEffect, useId, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useLanguage } from '../i18n/LanguageContext';
 import './OcclusionTimeline.css';
 
@@ -24,7 +25,13 @@ export function OcclusionTimeline() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const sliderId = useId();
+  const isNear = useNearViewport(rootRef, {
+    rootMargin: '700px 0px 700px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -60,6 +67,7 @@ export function OcclusionTimeline() {
 
   return (
     <div
+      ref={rootRef}
       className={`occ-timeline${isDark ? ' is-dark' : ''}`}
       aria-label={t(
         'Сравнение зарастания коры бука и оцифрованных глифов по годам',
@@ -120,34 +128,38 @@ export function OcclusionTimeline() {
           <span className="occ-timeline__badge occ-timeline__badge--bark">
             {t('Кора бука', 'Beech bark')}
           </span>
-          <img
-            src={`/media/occlusion/bark/${letter}-y${year}.jpg`}
-            alt={t(
-              `Буква «${letter}» на коре бука, год ${year}`,
-              `Letter “${letter}” carved in beech bark, year ${year}`,
-            )}
-            className="occ-timeline__img occ-timeline__img--bark"
-            loading="eager"
-            decoding="async"
-            draggable={false}
-          />
+          {isNear && (
+            <img
+              src={`/media/occlusion/bark/${letter}-y${year}.jpg`}
+              alt={t(
+                `Буква «${letter}» на коре бука, год ${year}`,
+                `Letter “${letter}” carved in beech bark, year ${year}`,
+              )}
+              className="occ-timeline__img occ-timeline__img--bark"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          )}
         </div>
 
         <div className="occ-timeline__panel">
           <span className="occ-timeline__badge occ-timeline__badge--glyph">
             {t(`Начертание · Year ${year}`, `Cut · Year ${year}`)}
           </span>
-          <img
-            src={`/media/occlusion/glyph/${letter}-y${year}.png`}
-            alt={t(
-              `Оцифрованный глиф «${letter}», год ${year}`,
-              `Digitized glyph “${letter}”, year ${year}`,
-            )}
-            className="occ-timeline__img occ-timeline__img--glyph"
-            loading="eager"
-            decoding="async"
-            draggable={false}
-          />
+          {isNear && (
+            <img
+              src={`/media/occlusion/glyph/${letter}-y${year}.png`}
+              alt={t(
+                `Оцифрованный глиф «${letter}», год ${year}`,
+                `Digitized glyph “${letter}”, year ${year}`,
+              )}
+              className="occ-timeline__img occ-timeline__img--glyph"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          )}
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useLanguage } from '../i18n/LanguageContext';
 import './TypeTester.css';
 
@@ -107,10 +108,18 @@ export function TypeTester({
   const [hasSelection, setHasSelection] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const typingTimerRef = useRef<number | null>(null);
   const sizeId = useId();
   const trackingId = useId();
+
+  const fontEnabled = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'initial',
+    once: true,
+    unlockOnHeroAll: true,
+  });
 
   useEffect(() => {
     return () => {
@@ -207,7 +216,7 @@ export function TypeTester({
   }, [stageLineHeight, stagePaddingBlock, stageInputPaddingTop, stageInputPaddingBottom]);
 
   const specimenStyle: CSSProperties = {
-    fontFamily: `"${resolvedCssFontFamily}", Georgia, serif`,
+    fontFamily: fontEnabled ? `"${resolvedCssFontFamily}", Georgia, serif` : 'var(--font-body)',
     fontStyle: activeCut?.fontStyle,
     fontSize: `clamp(32px, ${((fontSize / 1200) * 100).toFixed(2)}vw, ${fontSize.toFixed(1)}px)`,
     letterSpacing: `${tracking.toFixed(3)}em`,
@@ -226,6 +235,7 @@ export function TypeTester({
 
   return (
     <div
+      ref={rootRef}
       className={`type-tester${isDark ? ' is-dark' : ''}`}
       aria-label={t(`Тайптестер шрифта ${fontName}`, `Type tester for ${fontName}`)}
     >

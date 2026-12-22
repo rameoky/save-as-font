@@ -13,6 +13,10 @@ function prefixPublicAssets(targetBase: string): Plugin {
   return {
     name: 'prefix-public-assets',
     apply: 'build',
+    transformIndexHtml(html) {
+      if (targetBase === '/') return html;
+      return html.replace(/(href=["'])\/(media|fonts|audio)\//g, `$1${targetBase}$2/`);
+    },
     generateBundle(_options, bundle) {
       if (targetBase === '/') return;
       const jsRe = /(["'`])\/(media|fonts|audio)\//g;

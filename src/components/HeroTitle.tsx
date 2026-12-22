@@ -7,8 +7,9 @@ import {
   type CSSProperties,
 } from 'react';
 import {
-  ALL_PRELOAD_FONT_FAMILIES,
   INITIAL_FIGMA_CUTS,
+  INITIAL_HERO_FONT_FAMILIES,
+  REMAINING_HERO_FONT_FAMILIES,
   TITLE_LETTER_COUNT,
   TITLE_TEXT,
   TITLE_TOKENS,
@@ -16,6 +17,12 @@ import {
   pickRandomCut,
   type FontCutSpec,
 } from '../data/titleFonts';
+import {
+  isHeroAllReady,
+  markHeroAllReady,
+  markHeroInitialReady,
+  markTitleFontLoaded,
+} from '../lib/loadPriority';
 import './HeroTitle.css';
 
 /** Pointer travel distance (px) between calm single-letter font swaps */
@@ -195,28 +202,62 @@ export function HeroTitle() {
     };
   }, [layoutHorizontalPositions]);
 
-  /** Warm up all 53 @font-face files in the background so swaps have zero flash */
+  /**
+   * Priority 0: load UI fonts + the 10 initial HeroTitle cuts IMMEDIATELY (no wait on
+   * document.fonts.ready) and signal `markHeroInitialReady()` so below-the-fold sections
+   * stay quiet until the title is crisp.
+   * Priority 1: warm the remaining swap fonts smallest-first in batches of 6, then signal
+   * `markHeroAllReady()`.
+   */
   useEffect(() => {
-    if (!('fonts' in document)) return;
+    if (!('fonts' in document)) {
+      markHeroInitialReady();
+      markHeroAllReady();
+      return;
+    }
     let cancelled = false;
 
-    const loadAll = async () => {
-      await document.fonts.ready;
-      if (!cancelled) setFontsLoadedTick((t) => t + 1);
+    const loadPrioritized = async () => {
+      // Stage 0: UI fonts + the 10 initial cuts in parallel
+      const stage0: Promise<unknown>[] = [
+        document.fonts.load('700 18px "Helvetica Rounded"', 'Save as Font'),
+        document.fonts.load('400 18px "Nunito Variable"', 'Save as Font'),
+        ...INITIAL_HERO_FONT_FAMILIES.map((family) =>
+          document.fonts
+            .load(`100px "${family}"`, 'Save as font')
+            .then(() => {
+              markTitleFontLoaded(family);
+            }),
+        ),
+      ];
 
-      const batchSize = 8;
-      for (let i = 0; i < ALL_PRELOAD_FONT_FAMILIES.length; i += batchSize) {
+      await Promise.allSettled(stage0);
+      if (cancelled) return;
+      markHeroInitialReady();
+      setFontsLoadedTick((t) => t + 1);
+
+      // Stage 1: remaining hero swap fonts sorted smallest-first
+      const batchSize = 6;
+      for (let i = 0; i < REMAINING_HERO_FONT_FAMILIES.length; i += batchSize) {
         if (cancelled) return;
-        const batch = ALL_PRELOAD_FONT_FAMILIES.slice(i, i + batchSize);
+        const batch = REMAINING_HERO_FONT_FAMILIES.slice(i, i + batchSize);
         await Promise.allSettled(
-          batch.map((family) => document.fonts.load(`100px "${family}"`, 'Save as font')),
+          batch.map((family) =>
+            document.fonts
+              .load(`100px "${family}"`, 'Save as font')
+              .then(() => {
+                markTitleFontLoaded(family);
+              }),
+          ),
         );
       }
 
-      if (!cancelled) setFontsLoadedTick((t) => t + 1);
+      if (cancelled) return;
+      markHeroAllReady();
+      setFontsLoadedTick((t) => t + 1);
     };
 
-    void loadAll();
+    void loadPrioritized();
     return () => {
       cancelled = true;
     };
@@ -235,6 +276,7 @@ export function HeroTitle() {
       next[idx] = pickRandomCut({
         avoidIds: [next[idx].id],
         avoidGroups: neighborGroups,
+        onlyLoaded: !isHeroAllReady(),
       });
       return next;
     });
@@ -244,12 +286,14 @@ export function HeroTitle() {
   const shuffleAll = useCallback(() => {
     setCuts((prev) => {
       const next: FontCutSpec[] = [];
+      const onlyLoaded = !isHeroAllReady();
       for (let i = 0; i < TITLE_LETTER_COUNT; i += 1) {
         const avoidGroups = i > 0 ? [next[i - 1].familyGroup] : [];
         next.push(
           pickRandomCut({
             avoidIds: [prev[i].id],
             avoidGroups,
+            onlyLoaded,
           }),
         );
       }

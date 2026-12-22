@@ -1,35 +1,59 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { isHeroInitialReady, onHeroInitialReady } from '../lib/loadPriority';
 
 /**
  * Keeps a WebGL context alive ONLY while its host element is within `rootMargin`
- * of the viewport (default ±1000px). Prevents exceeding Chromium's active WebGL
- * context limit (8–16 contexts) on long interactive articles and dramatically
- * reduces idle GPU memory usage.
+ * of the viewport (default ±900px) and — by default — after the initial hero
+ * title fonts have loaded so WebGL textures never contend with the hero title.
  */
 export function useWebGLActive(
   ref: RefObject<HTMLElement | null>,
-  rootMargin = '1000px 0px 1000px 0px',
+  rootMargin = '900px 0px 900px 0px',
+  waitForHero: 'initial' | 'none' = 'initial',
 ): boolean {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
-      setActive(true);
-      return;
+      if (waitForHero === 'none' || isHeroInitialReady()) {
+        setActive(true);
+        return;
+      }
+      return onHeroInitialReady(() => setActive(true));
     }
+
+    let intersecting = false;
+    let heroOk = waitForHero === 'none' || isHeroInitialReady();
+
+    const sync = () => {
+      setActive(intersecting && heroOk);
+    };
+
+    const unsub =
+      waitForHero === 'initial' && !heroOk
+        ? onHeroInitialReady(() => {
+            heroOk = true;
+            sync();
+          })
+        : () => {};
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          setActive(entry.isIntersecting);
+          intersecting = entry.isIntersecting;
         }
+        sync();
       },
       { rootMargin },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, [ref, rootMargin]);
+
+    return () => {
+      unsub();
+      io.disconnect();
+    };
+  }, [ref, rootMargin, waitForHero]);
 
   return active;
 }

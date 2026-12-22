@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useAudioReactive, type AudioSourceMode } from '../lib/useAudioReactive';
 import './PhonoTester.css';
 
@@ -188,8 +189,14 @@ export function PhonoTester() {
     setTracking(DEFAULT_TRACKING);
   };
 
+  const fontEnabled = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'all',
+    once: true,
+  });
+
   const specimenStyle: CSSProperties = {
-    fontFamily: "'Title-Phono', sans-serif",
+    fontFamily: fontEnabled ? "'Title-Phono', sans-serif" : 'var(--font-body)',
     fontSize: `${fontSize}px`,
     letterSpacing: `${tracking}em`,
     fontVariationSettings: `"HIFQ" ${effHifq}, "MDFQ" ${effMdfq}, "LOFQ" ${effLofq}, "TONE" ${tone}`,

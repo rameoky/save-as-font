@@ -10,6 +10,7 @@ import {
 } from 'react';
 import * as opentype from 'opentype.js';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useAudioReactive, type AudioSourceMode } from '../lib/useAudioReactive';
 import './SonicTypeTester.css';
 
@@ -221,8 +222,15 @@ export function SonicTypeTester() {
   audioLevelRef.current = audio.level;
   pointerRatioRef.current = pointerRatioX;
 
+  const shouldLoad = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
+
   // Load Nunito-Variable.ttf once via fetch + opentype.parse (opentype.load is a deprecated stub in 2.0.2)
   useEffect(() => {
+    if (!shouldLoad) return;
     const controller = new AbortController();
     let cancelled = false;
 
@@ -247,7 +255,7 @@ export function SonicTypeTester() {
       cancelled = true;
       controller.abort();
     };
-  }, []);
+  }, [shouldLoad]);
 
   // Viewport gating: pause audio & continuous rAF when scrolled off-screen
   useEffect(() => {

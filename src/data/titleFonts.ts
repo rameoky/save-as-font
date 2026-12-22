@@ -1,3 +1,5 @@
+import { isCutReady } from '../lib/loadPriority';
+
 export interface VariableAxisSpec {
   tag: string;
   min: number;
@@ -543,17 +545,100 @@ export const INITIAL_FIGMA_CUTS: FontCutSpec[] = [
   TITLE_FONT_GROUPS['Menschenalphabet'][0],    // t
 ];
 
+/** Priority 0: the 10 unique CSS families rendered in the initial hero title */
+export const INITIAL_HERO_FONT_FAMILIES: string[] = Array.from(
+  new Set(INITIAL_FIGMA_CUTS.flatMap((c) => c.cssFamilies)),
+);
+
+/** Approximate compressed .woff2 byte sizes used to warm smallest swap fonts first */
+const APPROX_FONT_ORDER: Record<string, number> = {
+  'Title-History11': 3.1,
+  'Title-Segmentor05': 3.1,
+  'Title-History10': 3.2,
+  'Title-History09': 3.9,
+  'Title-Segmentor02': 4.5,
+  'Title-Segmentor04': 4.5,
+  'Title-Segmentor03': 4.6,
+  'Title-History07': 4.8,
+  'Title-History08': 4.8,
+  'Title-History03': 4.9,
+  'Title-History06': 4.9,
+  'Title-History04': 5.3,
+  'Title-History02': 5.6,
+  'Title-History17': 5.7,
+  'Title-History01': 6.2,
+  'Title-History05': 6.4,
+  'Title-History13': 6.7,
+  'Title-Venice': 7.4,
+  'Title-OcclusionY0': 7.9,
+  'Title-OcclusionY1': 7.9,
+  'Title-OcclusionY4': 7.9,
+  'Title-OcclusionY3': 8.2,
+  'Title-History19': 9.5,
+  'Title-History14': 10.0,
+  'Title-History16': 10.0,
+  'Title-History18': 10.0,
+  'Title-BDGeminis': 10.6,
+  'Title-LettresFantastiques': 11.8,
+  'Title-BeowolfR20': 13.0,
+  'Title-KaikBerlin': 14.5,
+  'Title-History15': 16.0,
+  'Title-History20': 16.0,
+  'Title-ChampFleury': 16.9,
+  'Title-History21': 27.0,
+  'Title-History12': 88.0,
+  'Title-AlphabetDiabolique': 115.9,
+  'Title-BeowolfR21': 150.0,
+  'Title-BeowolfR22': 169.0,
+  'Title-BeowolfR24': 205.0,
+  'Title-ExposureVAR': 211.3,
+  'Title-ExposureItalicVAR': 218.8,
+  'Title-FungalVF': 254.9,
+  'Title-Architectonisches': 308.7,
+};
+
+/** Priority 1: remaining hero swap fonts sorted smallest-first for snappy interactivity */
+export const REMAINING_HERO_FONT_FAMILIES: string[] = Array.from(
+  new Set(ALL_PRELOAD_FONT_FAMILIES.filter((f) => !INITIAL_HERO_FONT_FAMILIES.includes(f))),
+).sort((a, b) => (APPROX_FONT_ORDER[a] ?? 50) - (APPROX_FONT_ORDER[b] ?? 50));
+
 /**
  * Picks a random FontCutSpec while avoiding immediate repeats, preventing adjacent
  * letters from sharing a family group, and gently steering total width near target.
+ * When `onlyLoaded` is true, prefers cuts whose fonts are already loaded to avoid flash.
  */
 export function pickRandomCut(options: {
   avoidIds?: string[];
   avoidGroups?: string[];
   preferNarrower?: boolean;
   preferWider?: boolean;
+  onlyLoaded?: boolean;
 }): FontCutSpec {
-  const { avoidIds = [], avoidGroups = [], preferNarrower = false, preferWider = false } = options;
+  const {
+    avoidIds = [],
+    avoidGroups = [],
+    preferNarrower = false,
+    preferWider = false,
+    onlyLoaded = false,
+  } = options;
+
+  const loadedPool = onlyLoaded
+    ? Object.values(TITLE_FONT_GROUPS)
+        .flat()
+        .filter((c) => isCutReady(c.cssFamilies))
+    : null;
+
+  if (onlyLoaded && loadedPool && loadedPool.length > 0) {
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      const candidate = loadedPool[Math.floor(Math.random() * loadedPool.length)];
+      if (avoidGroups.includes(candidate.familyGroup) && attempt < 16) continue;
+      if (avoidIds.includes(candidate.id) && attempt < 18) continue;
+      if (preferNarrower && candidate.widthWeight > 1.06 && attempt < 14) continue;
+      if (preferWider && candidate.widthWeight < 0.96 && attempt < 14) continue;
+      return candidate;
+    }
+    return loadedPool[Math.floor(Math.random() * loadedPool.length)];
+  }
 
   // Give History xsTRIAL a rich representation (~8% chance per letter)
   // while keeping all 26 families well-represented.

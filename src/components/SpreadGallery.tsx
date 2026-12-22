@@ -6,6 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useLanguage } from '../i18n/LanguageContext';
 import './SpreadGallery.css';
 
@@ -62,6 +63,12 @@ export function SpreadGallery({ items, aspectRatio = 1.34 }: SpreadGalleryProps)
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mainFrameRef = useRef<HTMLDivElement | null>(null);
   const thumbsRef = useRef<HTMLDivElement | null>(null);
+
+  const isNear = useNearViewport(rootRef, {
+    rootMargin: '700px 0px 700px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
 
   const metricsRef = useRef<GalleryMetrics>({
     fullW: 1041,
@@ -290,13 +297,16 @@ export function SpreadGallery({ items, aspectRatio = 1.34 }: SpreadGalleryProps)
                 className={`spread-gallery__thumb${selected ? ' is-active' : ''}`}
                 onClick={() => selectSpread(idx)}
               >
-                <img
-                  src={item.src}
-                  alt=""
-                  className="spread-gallery__thumb-img"
-                  loading="lazy"
-                  draggable={false}
-                />
+                {isNear && (
+                  <img
+                    src={item.src}
+                    alt=""
+                    className="spread-gallery__thumb-img"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                )}
               </button>
             );
           })}
@@ -315,38 +325,39 @@ export function SpreadGallery({ items, aspectRatio = 1.34 }: SpreadGalleryProps)
                 : t(`Увеличить: ${activeItem.alt}`, `Expand: ${activeItem.alt}`)
             }
           >
-            {items.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              const isPrev = idx === prevIndex && !isActive;
-              return (
-                <img
-                  key={isActive ? `${item.id}-active-${activeIndex}` : item.id}
-                  src={item.src}
-                  alt={isActive ? item.alt : ''}
-                  aria-hidden={!isActive}
-                  style={
-                    item.fit === 'contain' || item.bgColor
-                      ? {
-                          objectFit: item.fit ?? 'cover',
-                          backgroundColor: item.bgColor,
-                        }
-                      : undefined
-                  }
-                  className={`spread-gallery__main-img${
-                    isActive
-                      ? prevIndex !== null
-                        ? ' is-entering'
-                        : ' is-visible'
-                      : isPrev
-                        ? ' is-base'
-                        : ''
-                  }`}
-                  loading="eager"
-                  decoding="async"
-                  draggable={false}
-                />
-              );
-            })}
+            {isNear &&
+              items.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                const isPrev = idx === prevIndex && !isActive;
+                return (
+                  <img
+                    key={isActive ? `${item.id}-active-${activeIndex}` : item.id}
+                    src={item.src}
+                    alt={isActive ? item.alt : ''}
+                    aria-hidden={!isActive}
+                    style={
+                      item.fit === 'contain' || item.bgColor
+                        ? {
+                            objectFit: item.fit ?? 'cover',
+                            backgroundColor: item.bgColor,
+                          }
+                        : undefined
+                    }
+                    className={`spread-gallery__main-img${
+                      isActive
+                        ? prevIndex !== null
+                          ? ' is-entering'
+                          : ' is-visible'
+                        : isPrev
+                          ? ' is-base'
+                          : ''
+                    }`}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                );
+              })}
           </button>
         </div>
       </div>

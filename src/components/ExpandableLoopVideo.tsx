@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ExpandableMedia } from './ExpandableMedia';
 import './ExpandableLoopVideo.css';
@@ -20,60 +21,133 @@ export function ExpandableLoopVideo({
 }: ExpandableLoopVideoProps) {
   const { t } = useLanguage();
   const [isMuted, setIsMuted] = useState(true);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
-
-  const sendVimeoCommand = useCallback(
-    (method: string, value?: number | boolean) => {
-      const win = iframeRef.current?.contentWindow;
-      if (!win) return;
-      const msg = value === undefined ? { method } : { method, value };
-      win.postMessage(JSON.stringify(msg), 'https://player.vimeo.com');
-    },
-    [],
+  const [isInView, setIsInView] = useState(false);
+  const [isTabVisible, setIsTabVisible] = useState(() =>
+    typeof document !== 'undefined' ? !document.hidden : true,
   );
 
-  // Sync mute state for local MP4
+  const containerRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const shouldPlayRef = useRef(false);
+  const isMutedRef = useRef(isMuted);
+  isMutedRef.current = isMuted;
+
+  // Defer attaching MP4 src / mounting Vimeo iframe until nearing viewport (and after hero cuts)
+  const shouldLoad = useNearViewport(containerRef, {
+    rootMargin: '450px 0px 450px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
+
+  // Track exact in-viewport visibility for play/pause gating
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setIsInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Pause background loops when tab is hidden
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const onVis = () => setIsTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  const shouldPlay = shouldLoad && isInView && isTabVisible;
+  shouldPlayRef.current = shouldPlay;
+
+  const sendVimeoCommand = useCallback((method: string, value?: number | boolean) => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    const msg = value === undefined ? { method } : { method, value };
+    win.postMessage(JSON.stringify(msg), 'https://player.vimeo.com');
+  }, []);
+
+  // Sync mute & viewport playback for local MP4
   useEffect(() => {
     if (!src) return;
     const video = videoRef.current;
     if (!video) return;
     video.muted = isMuted;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Autoplay may wait until decoded frame or user gesture
-      });
-    }
-  }, [src, isMuted]);
 
-  // Sync mute state for Vimeo embed via Player postMessage API
+    if (shouldPlay) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Autoplay may wait until decoded frame or user gesture
+        });
+      }
+    } else {
+      video.pause();
+    }
+  }, [src, shouldLoad, shouldPlay, isMuted]);
+
+  // Sync mute & viewport playback for Vimeo embed via Player postMessage API
   useEffect(() => {
-    if (!vimeoId) return;
+    if (!vimeoId || !shouldLoad) return;
     sendVimeoCommand('setMuted', isMuted);
     sendVimeoCommand('setVolume', isMuted ? 0 : 1);
-    sendVimeoCommand('play');
-  }, [vimeoId, isMuted, sendVimeoCommand]);
+    sendVimeoCommand(shouldPlay ? 'play' : 'pause');
+  }, [vimeoId, shouldLoad, shouldPlay, isMuted, sendVimeoCommand]);
+
+  // Respond to Vimeo Player `ready` postMessage so initial pause/play applies reliably
+  useEffect(() => {
+    if (!vimeoId || !shouldLoad) return;
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== 'https://player.vimeo.com') return;
+      const win = iframeRef.current?.contentWindow;
+      if (!win || e.source !== win) return;
+      try {
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (data?.event === 'ready') {
+          sendVimeoCommand('setMuted', isMutedRef.current);
+          sendVimeoCommand('setVolume', isMutedRef.current ? 0 : 1);
+          sendVimeoCommand(shouldPlayRef.current ? 'play' : 'pause');
+        }
+      } catch {
+        // Ignore non-JSON messages
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [vimeoId, shouldLoad, sendVimeoCommand]);
 
   const ensurePlaying = () => {
+    if (!shouldPlayRef.current) return;
     const video = videoRef.current;
     if (!video || !video.paused) return;
-    video.muted = isMuted;
+    video.muted = isMutedRef.current;
     video.play().catch(() => {});
   };
 
   const handleIframeLoad = () => {
-    sendVimeoCommand('setMuted', isMuted);
-    sendVimeoCommand('setVolume', isMuted ? 0 : 1);
-    sendVimeoCommand('play');
+    sendVimeoCommand('setMuted', isMutedRef.current);
+    sendVimeoCommand('setVolume', isMutedRef.current ? 0 : 1);
+    sendVimeoCommand(shouldPlayRef.current ? 'play' : 'pause');
   };
 
-  const vimeoUrl = vimeoId
-    ? `https://player.vimeo.com/video/${vimeoId}?background=1&autoplay=1&loop=1&muted=1&autopause=0&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&app_id=122963`
-    : undefined;
+  const vimeoUrl =
+    vimeoId && shouldLoad
+      ? `https://player.vimeo.com/video/${vimeoId}?background=1&autoplay=0&loop=1&muted=1&autopause=0&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&app_id=122963`
+      : undefined;
 
   return (
-    <figure className="editorial-case__spread">
+    <figure ref={containerRef} className="editorial-case__spread">
       <ExpandableMedia
         aspectRatio={aspectRatio}
         overlay={() => (
@@ -152,12 +226,11 @@ export function ExpandableLoopVideo({
             {src ? (
               <video
                 ref={videoRef}
-                src={src}
-                autoPlay
+                src={shouldLoad ? src : undefined}
                 loop
                 muted={isMuted}
                 playsInline
-                preload="auto"
+                preload={shouldLoad ? 'auto' : 'none'}
                 disablePictureInPicture
                 disableRemotePlayback
                 onCanPlay={ensurePlaying}

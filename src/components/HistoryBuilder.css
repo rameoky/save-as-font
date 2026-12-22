@@ -894,9 +894,13 @@
 
 .hb__tile-ghost {
   grid-area: 1 / 1;
-  font-family: 'Title-History01', sans-serif;
+  font-family: var(--font-body);
   color: var(--tt-muted);
   opacity: 0.24;
+}
+
+.hb.is-fonts-ready .hb__tile-ghost {
+  font-family: 'Title-History01', sans-serif;
 }
 
 .hb__tile-sample {
@@ -1004,9 +1008,13 @@
 
 .hb__drag-ghost-ghost {
   grid-area: 1 / 1;
-  font-family: 'Title-History01', sans-serif;
+  font-family: var(--font-body);
   color: var(--tt-muted);
   opacity: 0.24;
+}
+
+.hb.is-fonts-ready .hb__drag-ghost-ghost {
+  font-family: 'Title-History01', sans-serif;
 }
 
 .hb__drag-ghost-main {

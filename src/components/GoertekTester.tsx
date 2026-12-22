@@ -8,6 +8,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useAudioReactive, type AudioSourceMode } from '../lib/useAudioReactive';
 import {
   buildMorphTable,
@@ -57,15 +58,23 @@ export function GoertekTester() {
   const [tracking, setTracking] = useState(DEFAULT_TRACKING);
 
   const audio = useAudioReactive();
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const meterCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const typingTimerRef = useRef<number | null>(null);
+
+  const shouldLoad = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
 
   const osciId = useId();
   const sizeId = useId();
   const trackingId = useId();
 
   useEffect(() => {
+    if (!shouldLoad) return;
     let cancelled = false;
     fetch('/media/goertek/glyphs.json')
       .then((res) => {
@@ -81,7 +90,7 @@ export function GoertekTester() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [shouldLoad]);
 
   // Precompute contour-aligned morph pairs between real straight and Hard/Soft alternate masters
   const morphTable = useMemo(
@@ -228,6 +237,7 @@ export function GoertekTester() {
 
   return (
     <div
+      ref={rootRef}
       className={`gt${isDark ? ' is-dark' : ''}`}
       aria-label={t(
         'Интерактивный звукочувствительный тайптестер Goertek',

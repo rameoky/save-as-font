@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Helvetica Rounded';
-  src: url('/fonts/HelveticaRounded-Bold.otf') format('opentype');
+  src: url('/fonts/HelveticaRounded-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'Nunito Variable';
-  src: url('/fonts/Nunito-Variable.ttf') format('truetype');
+  src: url('/fonts/Nunito-Variable.woff2') format('woff2');
   font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: 'Nunito Variable';
-  src: url('/fonts/Nunito-VariableItalic.ttf') format('truetype');
+  src: url('/fonts/Nunito-VariableItalic.woff2') format('woff2');
   font-weight: 200 1000;
   font-style: italic;
   font-display: swap;

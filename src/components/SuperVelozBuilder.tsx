@@ -9,6 +9,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { useNearViewport } from '../hooks/useNearViewport';
 import {
   ASCENDER,
   buildSuperVelozOtf,
@@ -194,7 +195,14 @@ export function SuperVelozBuilder() {
   const sizeId = useId();
   const trackingId = useId();
 
+  const shouldLoad = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
+
   useEffect(() => {
+    if (!shouldLoad) return;
     let cancelled = false;
     fetch('/media/super-veloz/modules.json')
       .then((res) => {
@@ -209,6 +217,11 @@ export function SuperVelozBuilder() {
       });
     return () => {
       cancelled = true;
+    };
+  }, [shouldLoad]);
+
+  useEffect(() => {
+    return () => {
       if (typingTimerRef.current !== null) window.clearTimeout(typingTimerRef.current);
     };
   }, []);

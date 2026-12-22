@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import type { HyphaColorPalette, HyphaSceneController } from '../lib/hyphaScene';
 import './HyphaTester.css';
 
@@ -34,7 +35,6 @@ export function HyphaTester() {
   const [engineReady, setEngineReady] = useState(false);
   const [engineError, setEngineError] = useState<string | null>(null);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
-  const [shouldMountEngine, setShouldMountEngine] = useState(false);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
@@ -45,22 +45,12 @@ export function HyphaTester() {
   const growthId = useId();
   const surfaceId = useId();
 
-  // Lazily mount the WebGL + WASM worker pool when the card nears the viewport
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || shouldMountEngine) return;
-    const io = new IntersectionObserver(
-      (items) => {
-        if (items.some((it) => it.isIntersecting)) {
-          setShouldMountEngine(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '250px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [shouldMountEngine]);
+  // Lazily mount the WebGL + WASM worker pool when the card nears the viewport (and after hero cuts)
+  const shouldMountEngine = useNearViewport(rootRef, {
+    rootMargin: '500px 0px 500px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
 
   useEffect(() => {
     if (!shouldMountEngine || !canvasHostRef.current) return;

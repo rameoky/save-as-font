@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useAudioReactive, type AudioSourceMode } from '../lib/useAudioReactive';
 import './PhaseTester.css';
 
@@ -63,9 +64,16 @@ export function PhaseTester() {
   const [enabledFeatures, setEnabledFeatures] = useState<Record<string, boolean>>({});
 
   const audio = useAudioReactive();
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const meterCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const typingTimerRef = useRef<number | null>(null);
+
+  const fontEnabled = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'all',
+    once: true,
+  });
 
   const ph1Id = useId();
   const ph2Id = useId();
@@ -200,7 +208,7 @@ export function PhaseTester() {
     .join(', ');
 
   const specimenStyle: CSSProperties = {
-    fontFamily: activeFamily.cssFamily,
+    fontFamily: fontEnabled ? activeFamily.cssFamily : 'var(--font-body)',
     fontSize: `${fontSize}px`,
     letterSpacing: `${tracking}em`,
     fontVariationSettings: `"phon" ${effPh1}, "phtw" ${effPh2}, "phth" ${effPh3}`,
@@ -220,6 +228,7 @@ export function PhaseTester() {
 
   return (
     <div
+      ref={rootRef}
       className={`ph${isDark ? ' is-dark' : ''}`}
       aria-label={t(
         'Интерактивный вариативный тайптестер Phase',

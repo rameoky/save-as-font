@@ -10,6 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useNearViewport } from '../hooks/useNearViewport';
 import {
   cloneItems,
   createStarterHistoryItems,
@@ -88,7 +89,14 @@ export function HistoryBuilder() {
     top: number;
   } | null>(null);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLDivElement | null>(null);
+  const fontEnabled = useNearViewport(rootRef, {
+    rootMargin: '900px 0px 900px 0px',
+    waitForHero: 'initial',
+    once: true,
+    unlockOnHeroAll: true,
+  });
   const layerRowRef = useRef<HTMLDivElement | null>(null);
   const prevPillRectsRef = useRef<Map<string, { left: number; top: number }> | null>(null);
   const noticeTimerRef = useRef<number | null>(null);
@@ -860,7 +868,8 @@ export function HistoryBuilder() {
 
   return (
     <div
-      className={`hb${isDark ? ' is-dark' : ''}`}
+      ref={rootRef}
+      className={`hb${isDark ? ' is-dark' : ''}${fontEnabled ? ' is-fonts-ready' : ''}`}
       aria-label={t(
         'Конструктор многослойных надписей History',
         'History multi-layer lettering builder',
@@ -1061,7 +1070,7 @@ export function HistoryBuilder() {
                         <span
                           className="hb__char-layer"
                           style={{
-                            fontFamily: "'Title-History01', sans-serif",
+                            fontFamily: fontEnabled ? "'Title-History01', sans-serif" : 'var(--font-body)',
                             color: 'var(--tt-muted)',
                             opacity: 0.25,
                           }}
@@ -1077,7 +1086,7 @@ export function HistoryBuilder() {
                               key={`${layer.layerId}-${idx}`}
                               className="hb__char-layer"
                               style={{
-                                fontFamily: `'${def.cssFamily}', sans-serif`,
+                                fontFamily: fontEnabled ? `'${def.cssFamily}', sans-serif` : 'var(--font-body)',
                                 color: resolveLayerColor(layer.color, isDark),
                                 zIndex: item.layers.length - idx,
                               }}
@@ -1379,7 +1388,9 @@ export function HistoryBuilder() {
                     {layer.needsGhost && <span className="hb__tile-ghost">{sampleChar}</span>}
                     <span
                       className="hb__tile-sample"
-                      style={{ fontFamily: `'${layer.cssFamily}', sans-serif` }}
+                      style={{
+                        fontFamily: fontEnabled ? `'${layer.cssFamily}', sans-serif` : 'var(--font-body)',
+                      }}
                     >
                       {sampleChar}
                     </span>
@@ -1471,7 +1482,9 @@ export function HistoryBuilder() {
           )}
           <span
             className="hb__drag-ghost-main"
-            style={{ fontFamily: `'${trayDrag.layer.cssFamily}', sans-serif` }}
+            style={{
+              fontFamily: fontEnabled ? `'${trayDrag.layer.cssFamily}', sans-serif` : 'var(--font-body)',
+            }}
           >
             {sampleChar}
           </span>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useNearViewport } from '../hooks/useNearViewport';
 import { useWebGLActive } from '../hooks/useWebGLActive';
 import { useLanguage } from '../i18n/LanguageContext';
 import './HeightMapTilt.css';
@@ -130,7 +131,12 @@ export function HeightMapTilt({
   const planeRef = useRef<HTMLDivElement | null>(null);
   const shadowRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const glActive = useWebGLActive(rootRef);
+  const glActive = useWebGLActive(rootRef, '900px 0px 900px 0px', 'initial');
+  const imgReady = useNearViewport(rootRef, {
+    rootMargin: '700px 0px 700px 0px',
+    waitForHero: 'initial',
+    once: true,
+  });
 
   const targetTiltRef = useRef({ x: 0, y: 0 });
   const smoothTiltRef = useRef({ x: 0, y: 0 });
@@ -429,9 +435,11 @@ export function HeightMapTilt({
         <div ref={shadowRef} className="height-tilt__shadow" aria-hidden="true" />
         <div ref={planeRef} className="height-tilt__plane">
           <img
-            src={imageSrc}
+            src={imgReady ? imageSrc : undefined}
             alt={alt}
-            className={`height-tilt__fallback${webglReady ? ' is-hidden' : ''}`}
+            className={`height-tilt__fallback${webglReady || !imgReady ? ' is-hidden' : ''}`}
+            loading="lazy"
+            decoding="async"
             draggable={false}
           />
           {glActive && (
