@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { HeightMapTilt } from './HeightMapTilt';
 import { ExpandableMedia } from './ExpandableMedia';
 import { ChampFleurySection } from './ChampFleurySection';
@@ -54,7 +55,7 @@ export function TaccuinoSection() {
           <p className="editorial-eyebrow">{t('пролог', 'prologue')}</p>
           <h2 className="editorial-heading" id="prologue-heading">
             {t(
-              'Как тела, города, машины, материя и звук превращаются в буквы',
+              'Как тела, города, машины, материя и звук превращаются в буквы',
               'How bodies, cities, machines, matter, and sound turn into letters',
             )}
           </h2>
@@ -62,19 +63,19 @@ export function TaccuinoSection() {
           <div className="editorial-copy-stack">
             <p className="editorial-copy">
               {t(
-                'Больше 600 лет художники, архитекторы и дизайнеры собирают буквы из мира вокруг: из человеческих тел, планов дворцов, срубленных веток, уличных фонарей, плесени, муравьёв, и ударов по драм-пэду',
+                'Больше 600 лет художники, архитекторы и дизайнеры собирают буквы из мира вокруг: из человеческих тел, планов дворцов, срубленных веток, уличных фонарей, плесени, муравьёв, и ударов по драм-пэду',
                 'For over 600 years, artists, architects, and designers have built letters out of the world around them: human bodies, palace floor plans, cut branches, streetlamps, mold, ants, and drum-pad hits',
               )}
             </p>
             <p className="editorial-copy">
               {t(
-                'За шесть веков история сделала виток. Всё началось с ручных букв из тел и зданий, прошло через машины, код, биологию и звук — и в 2026-м вернулось к телу и городским объектам, уже в цифровом формате',
+                'За шесть веков история сделала виток. Всё началось с ручных букв из тел и зданий, прошло через машины, код, биологию и звук — и в 2026-м вернулось к телу и городским объектам, уже в цифровом формате',
                 'Over six centuries, the story has come full circle. It began with handmade letters drawn from bodies and buildings, passed through machines, code, biology, and sound — and in 2026 returned to the body and urban objects, now in digital form',
               )}
             </p>
             <p className="editorial-copy">
               {t(
-                'Этот лонгрид интерактивный и лучше выглядит в десктопной версии. Внутри глав можно печатать шрифтами, листать книжки, играть со звуком и сохранять результат',
+                'Этот лонгрид интерактивный и лучше выглядит в десктопной версии. Внутри глав можно печатать шрифтами, листать книжки, играть со звуком и сохранять результат',
                 'This longread is interactive and works best on desktop. Inside each chapter, you can type with the fonts, flip through books, play with sound, and save what you make',
               )}
             </p>
@@ -91,9 +92,9 @@ export function TaccuinoSection() {
           </p>
 
           <div>
-            <p className="editorial-eyebrow">{t('глава 1', 'chapter 1')}</p>
+            <p className="editorial-eyebrow">{t('глава 1', 'chapter 1')}</p>
             <h2 className="editorial-heading" id="chapter-1-heading">
-              {t('В основном тело', 'Mostly the body')}
+              {t('В основном тело', 'Mostly the body')}
             </h2>
           </div>
         </div>
@@ -110,7 +111,7 @@ export function TaccuinoSection() {
                 Taccuino di disegni
               </h3>
               <p className="editorial-case__author">
-                {t('Джованнино де Грасси', "Giovannino de' Grassi")}
+                {t('Джованнино де Грасси', "Giovannino de' Grassi")}
               </p>
               <div className="editorial-case__body">
                 <p className="editorial-copy">
@@ -118,8 +119,8 @@ export function TaccuinoSection() {
                     <>
                       За шестьдесят лет до печатного станка Гутенберга ломбардский художник и
                       архитектор Джованнино де Грасси вёл карманную рабочую тетрадь —{' '}
-                      <em>taccuino</em> — с зарисовками для своей мастерской. На последних
-                      разворотах пергамента там прячется целый алфавит из живых существ
+                      <em>taccuino</em> — с зарисовками для своей мастерской. На последних
+                      разворотах пергамента там прячется целый алфавит из живых существ
                     </>,
                     <>
                       Sixty years before Gutenberg’s printing press, the Lombard painter and
@@ -141,7 +142,7 @@ export function TaccuinoSection() {
                 imageSrc="/media/taccuino/book.png?v=4"
                 depthSrc="/media/taccuino/depth.png?v=4"
                 alt={t(
-                  'Разворот рукописи Taccuino di disegni Джованнино де Грасси с алфавитом из зверей и людей (~1390)',
+                  'Разворот рукописи Taccuino di disegni Джованнино де Грасси с алфавитом из зверей и людей (~1390)',
                   "Spread from Giovannino de' Grassi’s manuscript Taccuino di disegni with an alphabet made of animals and human figures (c. 1390)",
                 )}
                 aspectRatio={1600 / 1063}
@@ -154,6 +155,8 @@ export function TaccuinoSection() {
             )}
           </ExpandableMedia>
         </div>
+
+        <MediaCaption sourceKey="taccuino" />
       </section>
 
       <ChampFleurySection />

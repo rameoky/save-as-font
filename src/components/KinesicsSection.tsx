@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ExpandableLoopVideo } from './ExpandableLoopVideo';
 import { ExpandableMedia } from './ExpandableMedia';
@@ -25,8 +26,8 @@ export function KinesicsSection() {
                   {t(
                     <>
                       Берлинский проект Жени Бережной (<strong>Omsky</strong>), получивший премию{' '}
-                      <strong>Tokyo TDC Prize 2026</strong>, переводит в типографику
-                      импровизационный танец и язык телесных жестов — кинесику
+                      <strong>Tokyo TDC Prize 2026</strong>, переводит в типографику
+                      импровизационный танец и язык телесных жестов — кинесику
                     </>,
                     <>
                       Berlin-based designer Zhenya Berezhnaya’s project (<strong>Omsky</strong>),
@@ -84,7 +85,7 @@ export function KinesicsSection() {
               <img
                 src="/media/kinesics/letter_a_variable.webp"
                 alt={t(
-                  'Таблица вариаций буквы A в проекте kinesics.regular Жени Бережной',
+                  'Таблица вариаций буквы A в проекте kinesics.regular Жени Бережной',
                   'Variation chart for the letter A in Zhenya Berezhnaya’s kinesics.regular',
                 )}
                 className="editorial-case__spread-img"
@@ -97,12 +98,14 @@ export function KinesicsSection() {
         </ExpandableMedia>
       </figure>
 
+      <MediaCaption sourceKey="kinesics" />
+
       {/* Vimeo videos styled identically to Segmentor (continuous muted loop, expand on click, fixed 32x32 sound button) */}
       <ExpandableLoopVideo
         vimeoId="1002146397"
         aspectRatio={16 / 9}
         label={t(
-          'kinesics.regular — движение знака M',
+          'kinesics.regular — движение знака M',
           'kinesics.regular — motion of the letter M',
         )}
       />
@@ -110,7 +113,7 @@ export function KinesicsSection() {
         vimeoId="1002146701"
         aspectRatio={16 / 9}
         label={t(
-          'kinesics.regular — кинетический алфавит',
+          'kinesics.regular — кинетический алфавит',
           'kinesics.regular — kinetic alphabet',
         )}
       />
@@ -118,7 +121,7 @@ export function KinesicsSection() {
         vimeoId="1008228911"
         aspectRatio={426 / 184}
         label={t(
-          'kinesics.regular — композиция malo',
+          'kinesics.regular — композиция malo',
           'kinesics.regular — malo composition',
         )}
       />

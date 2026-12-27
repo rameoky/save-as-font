@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { SpreadGallery, type SpreadGalleryItem } from './SpreadGallery';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -49,8 +50,8 @@ export function GothiqueComposeeSection() {
                   <>
                     Всего на несколько страниц раньше в том же альбоме Мидоль показывает другой
                     полюс романтизма — каменную архитектуру. На листах <strong>Pl. 34</strong> и{' '}
-                    <strong>Pl. 35</strong> буквы собраны из стрельчатых витражей, розеток,
-                    каменных ступеней, шпилей и горгулий
+                    <strong>Pl. 35</strong> буквы собраны из стрельчатых витражей, розеток,
+                    каменных ступеней, шпилей и горгулий
                   </>,
                   <>
                     Just a few pages earlier in the very same album, Midolle reveals the opposite
@@ -61,6 +62,8 @@ export function GothiqueComposeeSection() {
                 )}
               </p>
             </div>
+
+      <MediaCaption sourceKey="gothique-composee" />
           </div>
         </header>
       </div>

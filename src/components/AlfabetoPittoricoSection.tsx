@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useRef, useState, type ReactNode } from 'react';
 import { Book3D, type Book3DSpread, type Book3DTargetRequest } from './Book3D';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -61,7 +62,7 @@ export function AlfabetoPittoricoSection() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'Болонский живописец и театральный декоратор Антонио Базоли сделал с архитектурной буквой шаг, противоположный Штейнгруберу. Вместо плоского чертежа сверху, глубокая сценическая перспектива в 25 литографиях',
+                    'Болонский живописец и театральный декоратор Антонио Базоли сделал с архитектурной буквой шаг, противоположный Штейнгруберу. Вместо плоского чертежа сверху, глубокая сценическая перспектива в 25 литографиях',
                     'Bolognese painter and stage designer Antonio Basoli took the architectural letter in the opposite direction from Steingruber. Instead of a flat overhead plan, he built deep theatrical perspective across 25 lithographs',
                   )}
                 </p>
@@ -74,14 +75,14 @@ export function AlfabetoPittoricoSection() {
                           Буква <strong>A</strong> вырастает в восточный пирамидальный павильон
                         </>,
                       )}{' '}
-                      с подковообразной аркой, у подножия которого суетятся всадники и садовники;{' '}
+                      с подковообразной аркой, у подножия которого суетятся всадники и садовники;{' '}
                       {renderSpreadRef(
                         1,
                         <>
                           <strong>D</strong> превращается в полуразрушенный готический неф
                         </>,
                       )}{' '}
-                      со сводами, барельефами и крошечными зрителями на переднем плане
+                      со сводами, барельефами и крошечными зрителями на переднем плане
                     </>,
                     <>
                       {renderSpreadRef(
@@ -102,6 +103,8 @@ export function AlfabetoPittoricoSection() {
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="alfabeto-pittorico" />
             </div>
           </div>
         </header>

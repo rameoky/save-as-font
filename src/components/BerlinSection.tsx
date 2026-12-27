@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SpreadGallery, type SpreadGalleryItem } from './SpreadGallery';
@@ -12,7 +13,7 @@ export function BerlinSection() {
         id: 'berlin-poster-01',
         src: '/media/berlin/poster_01.webp',
         alt: t(
-          'Постер серии Berlin Font — оттиск и композиция из 26 букв берлинского алфавита',
+          'Постер серии Berlin Font — оттиск и композиция из 26 букв берлинского алфавита',
           'Berlin Font series poster — imprint and composition of 26 Berlin alphabet glyphs',
         ),
         fit: 'contain',
@@ -22,7 +23,7 @@ export function BerlinSection() {
         id: 'berlin-poster-02',
         src: '/media/berlin/poster_02.webp',
         alt: t(
-          'Постер серии Berlin Font — бриф Käik Berlin Walkphabet',
+          'Постер серии Berlin Font — бриф Käik Berlin Walkphabet',
           'Berlin Font series poster — Käik Berlin Walkphabet brief',
         ),
         fit: 'contain',
@@ -32,7 +33,7 @@ export function BerlinSection() {
         id: 'berlin-poster-03',
         src: '/media/berlin/poster_03.webp',
         alt: t(
-          'Постер Käik Berlin Walkphabet Poster с кроссвордом берлинских слов',
+          'Постер Käik Berlin Walkphabet Poster с кроссвордом берлинских слов',
           'Käik Berlin Walkphabet Poster featuring a crossword of Berlin words',
         ),
         fit: 'contain',
@@ -67,7 +68,7 @@ export function BerlinSection() {
                   {t(
                     <>
                       Через четыре месяца после Венеции, в октябре 2026 года, платформа{' '}
-                      <strong>käik</strong> применила тот же метод к совсем другому городу — Берлину
+                      <strong>käik</strong> применила тот же метод к совсем другому городу — Берлину
                     </>,
                     <>
                       Four months after Venice, in October 2026, the platform <strong>käik</strong>{' '}
@@ -97,6 +98,8 @@ export function BerlinSection() {
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="berlin" />
             </div>
           </div>
         </header>

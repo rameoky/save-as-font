@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { ExpandableMedia } from './ExpandableMedia';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -67,7 +68,7 @@ export function AlfabetoFiguratoSection() {
               <img
                 src="/media/alfabeto-figurato/bracelli.webp"
                 alt={t(
-                  'Офортный лист Джованни Баттисты Брачелли Alfabeto figurato (1632) с акробатическим алфавитом из человеческих фигур',
+                  'Офортный лист Джованни Баттисты Брачелли Alfabeto figurato (1632) с акробатическим алфавитом из человеческих фигур',
                   'Giovanni Battista Bracelli’s etching plate Alfabeto figurato (1632) featuring an acrobatic alphabet of human figures',
                 )}
                 className="editorial-case__spread-img"
@@ -78,6 +79,8 @@ export function AlfabetoFiguratoSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="alfabeto-figurato" />
     </section>
   );
 }

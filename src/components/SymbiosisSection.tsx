@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { EngravingCards, type EngravingCardItem } from './EngravingCards';
@@ -13,7 +14,7 @@ export function SymbiosisSection() {
         src: '/media/symbiosis/petri-1.png',
         title: t('A · Стартовая форма', 'A · Starting Form'),
         alt: t(
-          'Чашка Петри с живой колонией бактерий в форме буквы A из проекта Symbiosis (2009)',
+          'Чашка Петри с живой колонией бактерий в форме буквы A из проекта Symbiosis (2009)',
           'Petri dish with a living bacterial colony in the shape of the letter A from the Symbiosis project (2009)',
         ),
       },
@@ -22,7 +23,7 @@ export function SymbiosisSection() {
         src: '/media/symbiosis/petri-2.png',
         title: t('S · Рост колонии', 'S · Colony Growth'),
         alt: t(
-          'Чашка Петри с растущей жёлтой колонией бактерий в форме буквы S из проекта Symbiosis',
+          'Чашка Петри с растущей жёлтой колонией бактерий в форме буквы S из проекта Symbiosis',
           'Petri dish with a growing yellow bacterial colony in the shape of the letter S from the Symbiosis project',
         ),
       },
@@ -31,7 +32,7 @@ export function SymbiosisSection() {
         src: '/media/symbiosis/petri-3.png',
         title: t('H · Зарастание контура', 'H · Overgrown Contour'),
         alt: t(
-          'Чашка Петри, где разросшиеся колонии бактерий и плесени заполнили контур буквы H',
+          'Чашка Петри, где разросшиеся колонии бактерий и плесени заполнили контур буквы H',
           'Petri dish where overgrown colonies of bacteria and mold have filled the contour of the letter H',
         ),
       },
@@ -45,7 +46,7 @@ export function SymbiosisSection() {
         id: 'research-desk',
         src: '/media/symbiosis/research-desk.jpg',
         alt: t(
-          'Рабочий стол исследования Symbiosis: деревянные литеры, книга со схемами и чашки Петри с бактериями',
+          'Рабочий стол исследования Symbiosis: деревянные литеры, книга со схемами и чашки Петри с бактериями',
           'Symbiosis research desk featuring wooden type blocks, a diagram book, and Petri dishes with bacteria',
         ),
       },
@@ -53,7 +54,7 @@ export function SymbiosisSection() {
         id: 'petri-alphabet',
         src: '/media/symbiosis/petri-alphabet.jpg',
         alt: t(
-          'Разворот с девятью буквами бактериального алфавита P, S, e, u, F, A, m, o, X в чашках Петри',
+          'Разворот с девятью буквами бактериального алфавита P, S, e, u, F, A, m, o, X в чашках Петри',
           'Spread showing nine letters of the bacterial alphabet P, S, e, u, F, A, m, o, X in Petri dishes',
         ),
         fit: 'contain',
@@ -63,7 +64,7 @@ export function SymbiosisSection() {
         id: 'colony-macro',
         src: '/media/symbiosis/colony-macro.jpg',
         alt: t(
-          'Макросъёмка разросшихся живых колоний бактерий на питательной среде',
+          'Макросъёмка разросшихся живых колоний бактерий на питательной среде',
           'Macro photograph of overgrown living bacterial colonies on a nutrient medium',
         ),
       },
@@ -84,18 +85,18 @@ export function SymbiosisSection() {
             <h3 className="editorial-case__title" id="symbiosis-heading">
               Symbiosis
             </h3>
-            <p className="editorial-case__author">{t('Йелте ван Аббема', 'Jelte van Abbema')}</p>
+            <p className="editorial-case__author">{t('Йелте ван Аббема', 'Jelte van Abbema')}</p>
             <div className="editorial-case__body">
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'Голландский дизайнер Йелте ван Аббема напечатал буквы живыми колониями бактерий в чашках Петри',
+                    'Голландский дизайнер Йелте ван Аббема напечатал буквы живыми колониями бактерий в чашках Петри',
                     'Dutch designer Jelte van Abbema printed letters using living bacterial colonies in Petri dishes',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Со временем микроорганизмы размножаются, расползаются по питательной среде, меняют цвет и раздувают контур буквы. Дизайнер задаёт только стартовую форму, а дальше шрифт дорисовывает сам себя',
+                    'Со временем микроорганизмы размножаются, расползаются по питательной среде, меняют цвет и раздувают контур буквы. Дизайнер задаёт только стартовую форму, а дальше шрифт дорисовывает сам себя',
                     'Over time, the microorganisms multiply, spread across the nutrient medium, shift in color, and swell each letter’s contour. The designer sets only the initial form—from there, the typeface finishes drawing itself',
                   )}
                 </p>
@@ -108,6 +109,8 @@ export function SymbiosisSection() {
       <div className="editorial-case__full">
         <EngravingCards items={petriCards} />
       </div>
+
+      <MediaCaption sourceKey="symbiosis" />
 
       <figure className="editorial-case__spread">
         <SpreadGallery items={gallery} aspectRatio={450 / 355} />

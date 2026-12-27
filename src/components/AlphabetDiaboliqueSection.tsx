@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { ExpandableMedia } from './ExpandableMedia';
 import { TypeTester } from './TypeTester';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -63,7 +64,7 @@ export function AlphabetDiaboliqueSection() {
               <img
                 src="/media/alphabet-diabolique/plate.webp"
                 alt={t(
-                  'Литография Жана Мидоля Alphabet Diabolique (Pl. 40, 1835) из альбома Écritures Modernes',
+                  'Литография Жана Мидоля Alphabet Diabolique (Pl. 40, 1835) из альбома Écritures Modernes',
                   'Jean Midolle’s lithograph Alphabet Diabolique (Pl. 40, 1835) from the album Écritures Modernes',
                 )}
                 className="editorial-case__spread-img"
@@ -75,15 +76,17 @@ export function AlphabetDiaboliqueSection() {
         </ExpandableMedia>
       </figure>
 
+      <MediaCaption sourceKey="alphabet-diabolique" />
+
       {/* Follow-up paragraph aligned to editorial text column */}
       <div className="editorial-case__followup">
         <p className="editorial-copy">
           {t(
             <>
               На листе <strong>Pl. 40</strong> весь алфавит от <strong>A</strong> до{' '}
-              <strong>Z</strong> собран из чёрных силуэтов чертей, драконов, летучих мышей и рогатой
-              нечисти. Под последней строкой тянется бледно-серый фриз с шабашем на мётлах и двумя
-              морскими змеями. Все фигуры держат чёткий и легко читаемый контур прописных букв
+              <strong>Z</strong> собран из чёрных силуэтов чертей, драконов, летучих мышей и рогатой
+              нечисти. Под последней строкой тянется бледно-серый фриз с шабашем на мётлах и двумя
+              морскими змеями. Все фигуры держат чёткий и легко читаемый контур прописных букв
             </>,
             <>
               On plate <strong>Pl. 40</strong>, the entire alphabet from <strong>A</strong> to{' '}
@@ -107,7 +110,7 @@ export function AlphabetDiaboliqueSection() {
           defaultText="ALPHABET DIABOLIQUE"
           defaultSize={68}
           copyright={t(
-            'Alphabet Diabolique, по гравюрам Жана Мидоля, 1834',
+            'Alphabet Diabolique, по гравюрам Жана Мидоля, 1834',
             'Alphabet Diabolique, after engravings by Jean Midolle, 1834',
           )}
           defaultTracking={0}

@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ExpandableMedia } from './ExpandableMedia';
 
@@ -39,7 +40,7 @@ export function BodyTypeSection() {
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Камера висит вертикально под потолком студии, а группы моделей выкладывают на белом полу силуэты антиквенных прописных букв с засечками и контрастом штрихов. В разгар эпохи компьютерных шрифтов телесный алфавит возвращается в самой буквальной форме',
+                    'Камера висит вертикально под потолком студии, а группы моделей выкладывают на белом полу силуэты антиквенных прописных букв с засечками и контрастом штрихов. В разгар эпохи компьютерных шрифтов телесный алфавит возвращается в самой буквальной форме',
                     'A camera hung vertically from the studio ceiling while groups of models arranged themselves on a white floor to form the silhouettes of serif capitals with stroke contrast. At the height of the computer-font era, the human-body alphabet returned in its most literal form',
                   )}
                 </p>
@@ -66,7 +67,7 @@ export function BodyTypeSection() {
               <img
                 src="/media/body-type/alphabet.webp"
                 alt={t(
-                  'Алфавит Body Type (1970) Антона Беке и Геерта Коймана из портфолио Kwadraat-Blad',
+                  'Алфавит Body Type (1970) Антона Беке и Геерта Коймана из портфолио Kwadraat-Blad',
                   'Body Type alphabet (1970) by Anthon Beeke and Geert Kooiman from the Kwadraat-Blad portfolio',
                 )}
                 className="editorial-case__spread-img"
@@ -77,6 +78,8 @@ export function BodyTypeSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="body-type" />
     </section>
   );
 }

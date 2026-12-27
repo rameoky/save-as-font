@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { ExpandableMedia } from './ExpandableMedia';
 import { TypeTester } from './TypeTester';
@@ -51,7 +52,7 @@ export function RusticSection() {
                       Всё, что мы видели в этой главе до 1845 года — от бестиария де Грасси до
                       соборов Базоли, — объединяло одно жёсткое ограничение:{' '}
                       <strong>этим нельзя было набрать текст</strong>. Каждую страницу рисовали,
-                      резали на доске или печатали с камня как отдельную картинку
+                      резали на доске или печатали с камня как отдельную картинку
                     </>,
                     <>
                       Everything we have seen in this chapter before 1845 — from de&apos; Grassi’s
@@ -69,7 +70,7 @@ export function RusticSection() {
                       зовут <strong>Log Cabin</strong>). Каждая литера здесь буквально сколочена из
                       брёвен, сучков и обрубленных веток, но теперь это{' '}
                       <strong>серийный наборный шрифт</strong>. Любой типограф мог купить кассу,
-                      набрать заголовок афиши за пять минут и пустить её тысячным тиражом на уличные
+                      набрать заголовок афиши за пять минут и пустить её тысячным тиражом на уличные
                       тумбы
                     </>,
                     <>
@@ -99,7 +100,7 @@ export function RusticSection() {
           views={burningSpearViews}
           initialView="outer"
           ariaLabel={t(
-            'Интерактивная 3D-обложка винилового альбома Burning Spear — Man in the Hills (1976)',
+            'Интерактивная 3D-обложка винилового альбома Burning Spear — Man in the Hills (1976)',
             'Interactive 3D vinyl sleeve for Burning Spear — Man in the Hills (1976)',
           )}
         />
@@ -116,7 +117,7 @@ export function RusticSection() {
           views={trafficViews}
           initialView="outer"
           ariaLabel={t(
-            'Интерактивная 3D-обложка винилового альбома Traffic — John Barleycorn Must Die (1970)',
+            'Интерактивная 3D-обложка винилового альбома Traffic — John Barleycorn Must Die (1970)',
             'Interactive 3D vinyl sleeve for Traffic — John Barleycorn Must Die (1970)',
           )}
         />
@@ -143,7 +144,7 @@ export function RusticSection() {
               <img
                 src="/media/rustic/bear_brochure.webp?v=2"
                 alt={t(
-                  'Выровненная брошюра Bear Mountain Inn State Park с набором в стиле Rustic',
+                  'Выровненная брошюра Bear Mountain Inn State Park с набором в стиле Rustic',
                   'Rectified Bear Mountain Inn State Park brochure set in a Rustic-style typeface',
                 )}
                 className="editorial-case__spread-img"
@@ -154,6 +155,8 @@ export function RusticSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="rustic-brochure" />
 
       {/* Interactive Rustic / Pinewood type tester with copyright */}
       <div className="editorial-case__full">

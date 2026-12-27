@@ -18,13 +18,13 @@ export function Cmc7Section() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'В 1961 году французская компания Compagnie des Machines Bull выпускает CMC-7 — европейский стандарт для автоматического чтения банковских чеков',
+                    'В 1961 году французская компания Compagnie des Machines Bull выпускает CMC-7 — европейский стандарт для автоматического чтения банковских чеков',
                     'In 1961, the French company Compagnie des Machines Bull released CMC-7, the European standard for automated bank check reading',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Каждый знак здесь разрезан на семь вертикальных полос, напечатанных магнитными чернилами. Расстояния между полосами — узкие и широкие — работают как штрих-код: магнитная головка считывает импульсы и без ошибок определяет цифру или букву. Впервые в истории внешний вид шрифта целиком продиктован машинным зрением',
+                    'Каждый знак здесь разрезан на семь вертикальных полос, напечатанных магнитными чернилами. Расстояния между полосами — узкие и широкие — работают как штрих-код: магнитная головка считывает импульсы и без ошибок определяет цифру или букву. Впервые в истории внешний вид шрифта целиком продиктован машинным зрением',
                     'Every character is sliced into seven vertical bars printed in magnetic ink. The gaps between them—narrow and wide—act like a barcode: a magnetic head reads the pulses and identifies each digit or letter without error. For the first time in history, the form of a typeface was dictated entirely by machine vision',
                   )}
                 </p>
@@ -44,7 +44,7 @@ export function Cmc7Section() {
           defaultText="CMC-7"
           defaultSize={84}
           defaultTracking={0}
-          copyright="CMC-7 © 1993 Harold Lohner"
+          copyright="CMC-7 · Harold Lohner, 1998 (Public Domain)"
           placeholder="TYPE IN LATIN A–Z / 0–9"
         />
       </div>

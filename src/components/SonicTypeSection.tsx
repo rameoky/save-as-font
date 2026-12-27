@@ -36,7 +36,7 @@ export function SonicTypeSection() {
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Пользователю доступны четыре параметра — масштаб, ширина ленты, плотность линий и толщина штриха — плюс переключение между движением курсора и реакцией на звук. Текст ведёт себя как осциллограф, рисующий буквы в реальном времени',
+                    'Пользователю доступны четыре параметра — масштаб, ширина ленты, плотность линий и толщина штриха — плюс переключение между движением курсора и реакцией на звук. Текст ведёт себя как осциллограф, рисующий буквы в реальном времени',
                     'Users get four parameters — scale, ribbon width, line density, and stroke weight — plus a switch between cursor movement and audio reactivity. Text behaves like an oscilloscope drawing letters in real time',
                   )}
                 </p>

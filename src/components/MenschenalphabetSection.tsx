@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { ExpandableMedia } from './ExpandableMedia';
 import { TypeTester } from './TypeTester';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -27,12 +28,11 @@ export function MenschenalphabetSection() {
                     дереву Петер Флётнер делает с тем же самым человеческим телом ровно
                     противоположное. В <strong>Menschenalphabet</strong> люди сгибаются в мостик,
                     жмут друг другу руки <strong>(H)</strong>, падают вверх ногами{' '}
-                    <strong>(M, W)</strong>, обнимаются в круг <strong>(O)</strong>. В{' '}
+                    <strong>(M, W)</strong>, обнимаются в круг <strong>(O)</strong>. В{' '}
                     <strong>Q</strong> лежащий персонаж подпирает гигантскую дугу-колбасу. Когда
-                    дизайнер Инго Циммерманн в 1997 году перевёл гравюры Флётнера в цифровой шрифт,
-                    тогдашние операционки захлёбывались от сотен векторных точек в каждом глифе и
-                    отказывались их рендерить без ошибок. Прикол 1534 года оказался стресс-тестом
-                    для компьютеров того времени
+                    дизайнер Инго Циммерманн в 1997 году перевёл гравюры Флётнера в цифровой шрифт,
+                    тогдашние операционки захлёбывались от сотен векторных точек в каждом глифе и отказывались их рендерить без ошибок. Прикол 1534 года оказался стресс-тестом
+                    для компьютеров того времени
                   </>,
                   <>
                     Just five years after Tory’s lofty treatise, the Nuremberg woodcutter Peter
@@ -73,7 +73,7 @@ export function MenschenalphabetSection() {
               <img
                 src="/media/menschenalphabet/spread.jpg"
                 alt={t(
-                  'Гравюра Петера Флётнера Das Menschenalphabet (1534) с буквами, сложенными из человеческих фигур',
+                  'Гравюра Петера Флётнера Das Menschenalphabet (1534) с буквами, сложенными из человеческих фигур',
                   'Peter Flötner’s woodcut Das Menschenalphabet (1534) depicting letters formed from human figures',
                 )}
                 className="editorial-case__spread-img"
@@ -84,6 +84,8 @@ export function MenschenalphabetSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="menschenalphabet" />
 
       {/* Interactive Menschenalphabet type tester with copyright */}
       <div className="editorial-case__full">

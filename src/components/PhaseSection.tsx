@@ -22,13 +22,13 @@ export function PhaseSection() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'Берлинский дизайнер Элиас Ханцер (веб-инструмент — Флориан Зиа) собрал Phase — модульный вариативный шрифт, который меняется в браузере в реальном времени',
+                    'Берлинский дизайнер Элиас Ханцер (веб-инструмент — Флориан Зиа) собрал Phase — модульный вариативный шрифт, который меняется в браузере в реальном времени',
                     'Berlin designer Elias Hanzer (with web tool by Florian Zia) built Phase—a modular variable typeface that transforms in the browser in real time',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Каждая буква состоит из геометрических блоков, управляемых тремя осями (PH1, PH2, PH3). Двигать их можно ползунками, случайным генератором или прямо голосом через микрофон',
+                    'Каждая буква состоит из геометрических блоков, управляемых тремя осями (PH1, PH2, PH3). Двигать их можно ползунками, случайным генератором или прямо голосом через микрофон',
                     'Each letter is composed of geometric blocks driven by three axes (PH1, PH2, PH3). They can be controlled with sliders, a randomizer, or live voice input through a microphone',
                   )}
                 </p>

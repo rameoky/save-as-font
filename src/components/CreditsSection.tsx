@@ -31,9 +31,9 @@ interface CreditChapter {
 const CREDIT_CHAPTERS: CreditChapter[] = [
   {
     id: 'credits-ch1',
-    labelRu: 'Глава 1',
+    labelRu: 'Глава 1',
     labelEn: 'Chapter 1',
-    titleRu: 'В основном тело',
+    titleRu: 'В основном тело',
     titleEn: 'Mostly the body',
     period: '~1390–1845',
     entries: [
@@ -41,7 +41,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         name: 'Taccuino di disegni',
         yearRu: '~1390',
         yearEn: '~1390',
-        authorRu: 'Джованнино де Грасси',
+        authorRu: 'Джованнино де Грасси',
         authorEn: "Giovannino de' Grassi",
         sectionId: 'taccuino',
         links: [{ label: 'Biblioteca Angelo Mai', href: 'https://www.bibliotecamai.org/' }],
@@ -77,7 +77,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         name: 'Nova Alphati Effictio',
         yearRu: '1595',
         yearEn: '1595',
-        authorRu: 'Теодор де Бри (с сыновьями)',
+        authorRu: 'Теодор де Бри (с сыновьями)',
         authorEn: 'Theodor de Bry (and sons)',
         sectionId: 'nova-alphati',
         links: [{ label: 'The Met', href: 'https://www.metmuseum.org/' }],
@@ -136,6 +136,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         authorEn: 'Vincent Figgins Foundry (Pinewood, Richard William Mueller, 1993)',
         sectionId: 'rustic',
         links: [
+          { label: 'Fonts In Use', href: 'https://fontsinuse.com/' },
           {
             label: 'Hoefler&Co',
             href: 'https://www.typography.com/blog/a-treasury-of-wood-type-online',
@@ -146,9 +147,9 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
   },
   {
     id: 'credits-ch2',
-    labelRu: 'Глава 2',
+    labelRu: 'Глава 2',
     labelEn: 'Chapter 2',
-    titleRu: 'XX век',
+    titleRu: 'XX век',
     titleEn: 'The 20th century',
     period: '1900–1990',
     entries: [
@@ -192,6 +193,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         links: [
           { label: '@trochut', href: 'https://www.instagram.com/trochut/' },
           { label: 'superveloz.net', href: 'https://superveloz.net/' },
+          { label: 'Fonts In Use', href: 'https://fontsinuse.com/' },
         ],
       },
       {
@@ -242,13 +244,14 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         links: [
           { label: '@capitalics', href: 'https://www.instagram.com/capitalics/' },
           { label: 'Typoteka.pl', href: 'https://typoteka.pl/en/typeface/ping-pong-nowy' },
+          { label: 'Fonts In Use', href: 'https://fontsinuse.com/' },
         ],
       },
       {
         name: 'FF Beowolf',
         yearRu: '1990',
         yearEn: '1990',
-        authorRu: 'Эрик ван Блокланд, Юст ван Россум (LettError)',
+        authorRu: 'Эрик ван Блокланд, Юст ван Россум (LettError)',
         authorEn: 'Erik van Blokland, Just van Rossum (LettError)',
         links: [
           { label: '@letterror', href: 'https://www.instagram.com/letterror/' },
@@ -259,9 +262,9 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
   },
   {
     id: 'credits-ch3',
-    labelRu: 'Глава 3',
+    labelRu: 'Глава 3',
     labelEn: 'Chapter 3',
-    titleRu: 'Время, живая материя и первый звук',
+    titleRu: 'Время, живая материя и первый звук',
     titleEn: 'Time, living matter, and the first sound',
     period: '2008–2020',
     entries: [
@@ -281,7 +284,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         name: 'Symbiosis',
         yearRu: '2009',
         yearEn: '2009',
-        authorRu: 'Йелте ван Аббема',
+        authorRu: 'Йелте ван Аббема',
         authorEn: 'Jelte van Abbema',
         sectionId: 'symbiosis',
         links: [
@@ -319,7 +322,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
         name: 'Phase',
         yearRu: '2018',
         yearEn: '2018',
-        authorRu: 'Элиас Ханцер (веб-инструмент — Флориан Зиа)',
+        authorRu: 'Элиас Ханцер (веб-инструмент — Флориан Зиа)',
         authorEn: 'Elias Hanzer (web tool by Florian Zia)',
         sectionId: 'phase',
         links: [
@@ -343,9 +346,9 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
   },
   {
     id: 'credits-ch4',
-    labelRu: 'Глава 4',
+    labelRu: 'Глава 4',
     labelEn: 'Chapter 4',
-    titleRu: 'Эпоха осей и замыкание круга',
+    titleRu: 'Эпоха осей и замыкание круга',
     titleEn: 'The era of axes and full circle',
     period: '2022–2026',
     entries: [
@@ -474,7 +477,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
       },
       {
         name: 'Venezia',
-        yearRu: 'Июнь 2026',
+        yearRu: 'Июнь 2026',
         yearEn: 'June 2026',
         authorRu: 'Vanök Regular',
         authorEn: 'Vanök Regular',
@@ -487,7 +490,7 @@ const CREDIT_CHAPTERS: CreditChapter[] = [
       },
       {
         name: 'Berlin Font',
-        yearRu: 'Октябрь 2026',
+        yearRu: 'Октябрь 2026',
         yearEn: 'October 2026',
         authorRu: 'Vanök Regular',
         authorEn: 'Vanök Regular',
@@ -622,7 +625,7 @@ export function CreditsSection() {
             </a>
             ){' '}
             {t(
-              '— за эксклюзивные триал-файлы Segmentor, подробные заметки о процессе, видео с бэкстейджа и первый взгляд на ещё не вышедшую кириллицу Segmentor-01',
+              '— за эксклюзивные триал-файлы Segmentor, подробные заметки о процессе, видео с бэкстейджа и первый взгляд на ещё не вышедшую кириллицу Segmentor-01',
               '— for exclusive Segmentor trial files, detailed process notes, behind-the-scenes videos, and an early look at the unreleased Segmentor-01 Cyrillic',
             )}
           </p>
@@ -639,8 +642,7 @@ export function CreditsSection() {
                 kaik.pictures ↗
               </a>
               )
-            </strong>{' '}
-            — {t('Ване', 'Vanya')} (
+            </strong>{' '} — {t('Ване', 'Vanya')} (
             <a
               href="https://www.instagram.com/vanok.regular/"
               target="_blank"
@@ -650,9 +652,19 @@ export function CreditsSection() {
               @vanok.regular
             </a>
             ){' '}
+            {t('и Ивану Верлатому', 'and Ivan Verlaty')} (
+            <a
+              href="https://www.instagram.com/bookcoverhunter/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="credits__inline-link"
+            >
+              @bookcoverhunter
+            </a>
+            ){' '}
             {t(
-              'и Ивану Верлатому — за партнёрство, материалы по Venezia и Berlin Font и вдохновение, с которого вообще начался этот проект',
-              'and Ivan Verlaty — for the partnership, materials for Venezia and Berlin Font, and the inspiration that sparked this entire project',
+              '— за партнёрство, материалы по Venezia и Berlin Font и вдохновение, с которого вообще начался этот проект',
+              '— for the partnership, materials for Venezia and Berlin Font, and the inspiration that sparked this entire project',
             )}
           </p>
 
@@ -668,23 +680,32 @@ export function CreditsSection() {
               </a>
             </strong>{' '}
             {t(
-              '(Рафаэль Бастид, Жереми Ланд, Лор Азизи) и независимым дизайнерам открытых шрифтов — за возможность встроить живые экспериментальные шрифты прямо на страницу',
+              '(Рафаэль Бастид, Жереми Ланд, Лор Азизи) и независимым дизайнерам открытых шрифтов — за возможность встроить живые экспериментальные шрифты прямо на страницу',
               '(Raphaël Bastide, Jérémy Landes, Laure Azizi) and independent open-source type designers — for making it possible to embed live experimental fonts right on the page',
             )}
           </p>
 
           <p className="credits__thanks-item">
-            <strong>{t('Открытым библиотекам и архивам', 'Open libraries and archives')}</strong>:{' '}
+            <strong>{t('Открытым библиотекам и архивам', 'Open libraries and archives')}</strong>:{' '}
+            <a
+              href="https://fontsinuse.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="credits__inline-link"
+            >
+              Fonts In Use ↗
+            </a>
+            ,{' '}
             {t(
-              'Gallica (BnF), British Museum, Biblioteca Civica Angelo Mai, Letterform Archive, Typoteka.pl, Fonts In Use, Public Domain Review, Internet Archive и Люку Девруа — за доступ к первоисточникам XIV–XX веков',
-              'Gallica (BnF), British Museum, Biblioteca Civica Angelo Mai, Letterform Archive, Typoteka.pl, Fonts In Use, Public Domain Review, Internet Archive, and Luc Devroye — for access to primary sources from the 14th–20th centuries',
+              'Gallica (BnF), British Museum, Biblioteca Civica Angelo Mai, Letterform Archive, Typoteka.pl, Public Domain Review, Internet Archive и Люку Девруа — за доступ к первоисточникам XIV–XX веков',
+              'Gallica (BnF), British Museum, Biblioteca Civica Angelo Mai, Letterform Archive, Typoteka.pl, Public Domain Review, Internet Archive, and Luc Devroye — for access to primary sources from the 14th–20th centuries',
             )}
           </p>
 
           <p className="credits__thanks-item">
             <strong>{t('Школе дизайна НИУ ВШЭ', 'HSE Art and Design School')}</strong>{' '}
             {t(
-              'и преподавателям — за поддержку проекта и свободу экспериментировать',
+              'и преподавателям — за поддержку проекта и свободу экспериментировать',
               'and faculty — for supporting the project and giving room to experiment',
             )}
           </p>

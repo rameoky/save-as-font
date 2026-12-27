@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ExpandableMedia } from './ExpandableMedia';
 import { PhonoTester } from './PhonoTester';
@@ -26,7 +27,7 @@ export function PhonoSection() {
                     <>
                       Дипломный проект Пауля Эслаге из гамбургской школы дизайна{' '}
                       <strong>HAW Hamburg</strong> (лауреат <strong>TDC Young Ones 2023</strong>)
-                      переводит в геометрию букв спектрограмму человеческой речи
+                      переводит в геометрию букв спектрограмму человеческой речи
                     </>,
                     <>
                       Paul Eslage’s thesis project at Hamburg’s <strong>HAW Hamburg</strong> (a{' '}
@@ -90,6 +91,8 @@ export function PhonoSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="phono" />
 
       <div className="editorial-case__full">
         <PhonoTester />

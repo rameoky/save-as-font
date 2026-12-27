@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useRef, useState, type ReactNode } from 'react';
 import { Book3D, type Book3DSpread, type Book3DTargetRequest } from './Book3D';
 import { TypeTester, type TypeTesterFeature } from './TypeTester';
@@ -76,7 +77,7 @@ export function ArchitectonischesSection() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'Придворный архитектор маркграфов Ансбахских Иоганн Давид Штейнгрубер издал альбом из 30 гравированных чертежей барочных дворцов, планы которых складываются в прописные буквы латинского алфавита',
+                    'Придворный архитектор маркграфов Ансбахских Иоганн Давид Штейнгрубер издал альбом из 30 гравированных чертежей барочных дворцов, планы которых складываются в прописные буквы латинского алфавита',
                     'Court architect to the Margraves of Ansbach, Johann David Steingruber published an album of 30 engraved drawings of baroque palaces whose floor plans take the shape of uppercase Latin letters',
                   )}
                 </p>
@@ -92,7 +93,7 @@ export function ArchitectonischesSection() {
                           <strong>Tab. XVIII</strong> буква <strong>X</strong>
                         </>,
                       )}{' '}
-                      расходится четырьмя крыльями из центрального восьмиугольного зала, а в{' '}
+                      расходится четырьмя крыльями из центрального восьмиугольного зала, а в{' '}
                       {renderSpreadRef(
                         14,
                         <>
@@ -123,6 +124,8 @@ export function ArchitectonischesSection() {
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="architectonisches" />
             </div>
           </div>
         </header>
@@ -171,7 +174,7 @@ export function ArchitectonischesSection() {
           defaultText="Architectonisches"
           defaultSize={74}
           copyright={t(
-            'Architectonisches Alphabet, по гравюрам И. Д. Штейнгрубера, 1773',
+            'Architectonisches Alphabet, по гравюрам И. Д. Штейнгрубера, 1773',
             'Architectonisches Alphabet, after engravings by J. D. Steingruber, 1773',
           )}
           defaultTracking={0}

@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Book3D, type Book3DSpread, type Book3DTargetRequest } from './Book3D';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -86,12 +87,12 @@ export function NovaAlphatiSection() {
             <h3 className="editorial-case__title" id="nova-alphati-heading">
               Nova Alphati Effictio
             </h3>
-            <p className="editorial-case__author">{t('Теодор де Бри', 'Theodor de Bry')}</p>
+            <p className="editorial-case__author">{t('Теодор де Бри', 'Theodor de Bry')}</p>
             <div className="editorial-case__body">
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'Издательская мастерская Теодора де Бри во Франкфурте превратила алфавит в гравированную энциклопедию живой и мифологической материи. Каждому знаку отводился целый разворот: слева — двуязычные стихи на латыни и немецком, справа — медная гравюра с прописной буквой, оплетённой органикой',
+                    'Издательская мастерская Теодора де Бри во Франкфурте превратила алфавит в гравированную энциклопедию живой и мифологической материи. Каждому знаку отводился целый разворот: слева — двуязычные стихи на латыни и немецком, справа — медная гравюра с прописной буквой, оплетённой органикой',
                     'Theodor de Bry’s Frankfurt workshop turned the alphabet into an engraved encyclopedia of living and mythological matter. Each sign got a full spread: bilingual verses in Latin and German on the left, and a copperplate engraving on the right showing a capital letter entangled in organic growth',
                   )}
                 </p>
@@ -104,25 +105,25 @@ export function NovaAlphatiSection() {
                           Сквозь перекладину <strong>A</strong> прорастает дерево
                         </>,
                       )}{' '}
-                      с яблоками и корнями,{' '}
+                      с яблоками и корнями,{' '}
                       {renderSpreadRef(
                         7,
                         <>
                           на <strong>F</strong> распускаются цветы, садятся птицы
                         </>,
                       )}{' '}
-                      и висит клешнями вверх речной рак, а{' '}
+                      и висит клешнями вверх речной рак, а{' '}
                       {renderSpreadRef(
                         17,
                         <>
                           на хвосте <strong>Q</strong> сатир удит рыбу
                         </>,
                       )}{' '}
-                      среди виноградных гроздьев. Формально здесь ещё виден классический каркас
-                      буквы, но живая материя уже отвоёвывает у него силуэт. Через четыре с лишним
-                      века эта линия всплывёт снова — уже без гравёрного резца, в бактериях{' '}
+                      среди виноградных гроздьев. Формально здесь ещё виден классический каркас
+                      буквы, но живая материя уже отвоёвывает у него силуэт. Через четыре с лишним
+                      века эта линия всплывёт снова — уже без гравёрного резца, в бактериях{' '}
                       <strong>Symbiosis</strong>, зарастающей коре{' '}
-                      <strong>Occlusion Grotesque</strong> и грибнице <strong>Fungal</strong>
+                      <strong>Occlusion Grotesque</strong> и грибнице <strong>Fungal</strong>
                     </>,
                     <>
                       {renderSpreadRef(
@@ -168,11 +169,13 @@ export function NovaAlphatiSection() {
           targetRequest={targetRequest}
           preloadIndices={LINKED_LETTER_INDICES}
           ariaLabel={t(
-            'Интерактивная 3D-книга Nova Alphati Effictio (1595) Теодора де Бри',
+            'Интерактивная 3D-книга Nova Alphati Effictio (1595) Теодора де Бри',
             'Interactive 3D book Nova Alphati Effictio (1595) by Theodor de Bry',
           )}
         />
       </div>
+
+      <MediaCaption sourceKey="nova-alphati" />
     </section>
   );
 }

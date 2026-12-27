@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Book3D, type Book3DCoverConfig, type Book3DSpread } from './Book3D';
@@ -139,13 +140,13 @@ export function SuperVelozSection() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'В послевоенной Испании 1942 года у типографий острый дефицит ресурсов: покупать десятки акцидентных шрифтов слишком дорого. Барселонский типограф Жоан Трошут придумывает выход — SuperTipo Veloz («Быстрый супершрифт»), металлический конструктор из набора базовых элементов',
+                    'В послевоенной Испании 1942 года у типографий острый дефицит ресурсов: покупать десятки акцидентных шрифтов слишком дорого. Барселонский типограф Жоан Трошут придумывает выход — SuperTipo Veloz («Быстрый супершрифт»), металлический конструктор из набора базовых элементов',
                     'In postwar Spain in 1942, print shops faced acute material shortages, making dozens of display typefaces far too expensive to buy. Barcelona typographer Joan Trochut devised a solution: SuperTipo Veloz (“Fast Supertype”), a metal modular construction kit built from a set of basic elements',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'В кассе лежат отдельные детали: прямые и наклонные штрихи, полукруги, S-кривые, жирные, тонкие и полосатые сегменты. Как из LEGO, печатник собирает из них заголовок в любом стиле и заодно верстает из тех же кусков иллюстрации. В 2004 году систему оцифровали Андрю Балиус и внук автора Алекс Трошут. В Super-Veloz буква окончательно распадается на универсальные модули',
+                    'В кассе лежат отдельные детали: прямые и наклонные штрихи, полукруги, S-кривые, жирные, тонкие и полосатые сегменты. Как из LEGO, печатник собирает из них заголовок в любом стиле и заодно верстает из тех же кусков иллюстрации. В 2004 году систему оцифровали Андрю Балиус и внук автора Алекс Трошут. В Super-Veloz буква окончательно распадается на универсальные модули',
                     'The type case holds individual pieces: straight and diagonal strokes, semicircles, S-curves, and bold, light, and striped segments. Like LEGO bricks, a printer could assemble headlines in any style—and build illustrations out of the very same parts. In 2004, the system was digitized by Andreu Balius and the author’s grandson, Alex Trochut. With Super-Veloz, the letter finally breaks apart into universal modules',
                   )}
                 </p>
@@ -169,6 +170,8 @@ export function SuperVelozSection() {
           )}
         />
       </div>
+
+      <MediaCaption sourceKey="super-veloz" />
 
       <div className="editorial-case__full">
         <SuperVelozBuilder />

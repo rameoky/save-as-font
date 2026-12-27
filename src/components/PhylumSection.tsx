@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SpreadGallery, type SpreadGalleryItem } from './SpreadGallery';
@@ -11,7 +12,7 @@ export function PhylumSection() {
         id: 'phylum-petri',
         src: '/media/phylum/01_petri_variability.webp',
         alt: t(
-          'Слизевик Physarum polycephalum в чашке Петри и демонстрация вариативных форм Phylum',
+          'Слизевик Physarum polycephalum в чашке Петри и демонстрация вариативных форм Phylum',
           'Slime mold Physarum polycephalum in a Petri dish alongside Phylum’s variable forms',
         ),
         fit: 'contain',
@@ -31,7 +32,7 @@ export function PhylumSection() {
         id: 'phylum-waterfall',
         src: '/media/phylum/03_waterfall.webp',
         alt: t(
-          'Вариативный водопад начертаний Phylum от спокойного контура к сплетению отростков',
+          'Вариативный водопад начертаний Phylum от спокойного контура к сплетению отростков',
           'Variable waterfall of Phylum styles moving from calm outlines to tangled tendrils',
         ),
         fit: 'contain',
@@ -41,7 +42,7 @@ export function PhylumSection() {
         id: 'phylum-lettering',
         src: '/media/phylum/04_lettering.webp',
         alt: t(
-          'Поиски акцидентного леттеринга и каллиграфических отростков Phylum',
+          'Поиски акцидентного леттеринга и каллиграфических отростков Phylum',
           'Display lettering studies and calligraphic tendrils for Phylum',
         ),
         fit: 'contain',
@@ -51,7 +52,7 @@ export function PhylumSection() {
         id: 'phylum-sketches',
         src: '/media/phylum/05_sketches.webp',
         alt: t(
-          'Карандашные эскизы органических букв Phylum на точечной сетке',
+          'Карандашные эскизы органических букв Phylum на точечной сетке',
           'Pencil sketches of organic Phylum letters on a dot grid',
         ),
         fit: 'contain',
@@ -81,8 +82,8 @@ export function PhylumSection() {
                   {t(
                     <>
                       Бёрк Смитерс из студии <strong>Nightjar Type</strong> вывел формы{' '}
-                      <strong>Phylum</strong> из наблюдений за реальным слизевиком Physarum
-                      polycephalum и лишайниками под микроскопом
+                      <strong>Phylum</strong> из наблюдений за реальным слизевиком Physarum
+                      polycephalum и лишайниками под микроскопом
                     </>,
                     <>
                       Burke Smithers of <strong>Nightjar Type</strong> derived the forms of{' '}
@@ -97,7 +98,7 @@ export function PhylumSection() {
                       Тонкие перетяжки, каплевидные утолщения и пористая сеть сосудов складываются в
                       живую органическую акциденцию. Эта линия тянется через всю книгу — от
                       гравированных плодов и зверей де Бри (1595) до бактерий{' '}
-                      <strong>Symbiosis</strong> и грибницы <strong>Fungal</strong>
+                      <strong>Symbiosis</strong> и грибницы <strong>Fungal</strong>
                     </>,
                     <>
                       Pinched necks, droplet-like swellings, and a porous network of vessels come
@@ -108,6 +109,8 @@ export function PhylumSection() {
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="phylum" />
             </div>
           </div>
         </header>

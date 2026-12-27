@@ -65,7 +65,7 @@ export function LettresFantastiquesSection() {
           defaultText="Lettres Fantastiques"
           defaultSize={84}
           copyright={t(
-            'Lettres Fantastiques, по гравюрам Жоффруа Тори, 1529',
+            'Lettres Fantastiques, по гравюрам Жоффруа Тори, 1529',
             'Lettres Fantastiques, after engravings by Geoffroy Tory, 1529',
           )}
           defaultTracking={-0.02}

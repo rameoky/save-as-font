@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo, useState, type ReactNode } from 'react';
 import { EngravingCards, type EngravingCardItem } from './EngravingCards';
 import { SpreadGallery, type SpreadGalleryItem } from './SpreadGallery';
@@ -14,7 +15,7 @@ export function ChampFleurySection() {
         id: 'spread-1',
         src: '/media/champ-fleury/spread.jpg',
         alt: t(
-          'Разворот трактата Жоффруа Тори Champ Fleury (1529) с построением букв по сетке и пропорциям лица',
+          'Разворот трактата Жоффруа Тори Champ Fleury (1529) с построением букв по сетке и пропорциям лица',
           'Spread from Geoffroy Tory’s treatise Champ Fleury (1529) showing letter construction on a grid and facial proportions',
         ),
       },
@@ -22,7 +23,7 @@ export function ChampFleurySection() {
         id: 'spread-2',
         src: '/media/champ-fleury/spread-2.avif',
         alt: t(
-          'Разворот Champ Fleury с геометрическим построением антиквенных прописных букв',
+          'Разворот Champ Fleury с геометрическим построением антиквенных прописных букв',
           'Spread from Champ Fleury showing the geometric construction of Roman capital letters',
         ),
       },
@@ -30,7 +31,7 @@ export function ChampFleurySection() {
         id: 'spread-3',
         src: '/media/champ-fleury/spread-3.avif',
         alt: t(
-          'Разворот Champ Fleury с гравюрами пропорций и алфавитными схемами',
+          'Разворот Champ Fleury с гравюрами пропорций и алфавитными схемами',
           'Spread from Champ Fleury with engravings of human proportions and alphabetic diagrams',
         ),
       },
@@ -38,7 +39,7 @@ export function ChampFleurySection() {
         id: 'spread-4',
         src: '/media/champ-fleury/spread-4.avif',
         alt: t(
-          'Разворот Champ Fleury с иллюстрациями построения букв по сетке',
+          'Разворот Champ Fleury с иллюстрациями построения букв по сетке',
           'Spread from Champ Fleury illustrating grid-based letter construction',
         ),
       },
@@ -54,7 +55,7 @@ export function ChampFleurySection() {
         src: '/media/champ-fleury/i-muses.png',
         title: 'Apollo & les neuf Muses',
         alt: t(
-          'Гравюра буквы I с Аполлоном и девятью музами на сетке 10×10 из Champ Fleury',
+          'Гравюра буквы I с Аполлоном и девятью музами на сетке 10×10 из Champ Fleury',
           'Engraving of the letter I with Apollo and the nine Muses on a 10×10 grid from Champ Fleury',
         ),
       },
@@ -63,7 +64,7 @@ export function ChampFleurySection() {
         src: '/media/champ-fleury/o-homme.png',
         title: 'L’Homme en O',
         alt: t(
-          'Гравюра буквы O с вписанной фигурой человека из Champ Fleury',
+          'Гравюра буквы O с вписанной фигурой человека из Champ Fleury',
           'Engraving of the letter O with an inscribed human figure from Champ Fleury',
         ),
       },
@@ -72,7 +73,7 @@ export function ChampFleurySection() {
         src: '/media/champ-fleury/h-homme.png',
         title: 'L’Homme en H',
         alt: t(
-          'Гравюра буквы H с фигурой человека и перекладиной на поясе из Champ Fleury',
+          'Гравюра буквы H с фигурой человека и перекладиной на поясе из Champ Fleury',
           'Engraving of the letter H with a human figure whose waist aligns with the crossbar from Champ Fleury',
         ),
       },
@@ -81,7 +82,7 @@ export function ChampFleurySection() {
         src: '/media/champ-fleury/l-longue.png',
         title: 'La Lettre Longue',
         alt: t(
-          'Гравюра La Lettre Longue — буква L из человека и его падающей тени',
+          'Гравюра La Lettre Longue — буква L из человека и его падающей тени',
           'Engraving La Lettre Longue — the letter L formed by a standing man and his cast shadow',
         ),
       },
@@ -90,7 +91,7 @@ export function ChampFleurySection() {
         src: '/media/champ-fleury/i-profile.png',
         title: 'Le I au visage humain',
         alt: t(
-          'Гравюра буквы I с вписанным человеческим профилем на сетке 10×10',
+          'Гравюра буквы I с вписанным человеческим профилем на сетке 10×10',
           'Engraving of the letter I with an inscribed human profile on a 10×10 grid',
         ),
       },
@@ -132,10 +133,9 @@ export function ChampFleurySection() {
                 {t(
                   <>
                     В 1529 году парижский гравёр, издатель и переводчик Жоффруа Тори выпустил{' '}
-                    <strong>Champ Fleury</strong> («Цветущий луг») — книгу, которая навсегда
-                    сменила интонацию разговора о буквах. Тори взял циркуль, линейку и первым в
-                    истории попытался доказать: антиквенная прописная буква устроена по тем же
-                    законам, что и человеческое тело
+                    <strong>Champ Fleury</strong> («Цветущий луг») — книгу, которая навсегда
+                    сменила интонацию разговора о буквах. Тори взял циркуль, линейку и первым в истории попытался доказать: антиквенная прописная буква устроена по тем же
+                    законам, что и человеческое тело
                   </>,
                   <>
                     In 1529, the Parisian engraver, publisher, and translator Geoffroy Tory released{' '}
@@ -156,6 +156,8 @@ export function ChampFleurySection() {
         <SpreadGallery items={spreads} aspectRatio={1958 / 1474} />
       </figure>
 
+      <MediaCaption sourceKey="champ-fleury-spread" />
+
       {/* Follow-up explanation: one cohesive active phrase per engraving (one-way: text -> card) */}
       <div className="editorial-case__followup">
         <p className="editorial-copy">
@@ -164,7 +166,7 @@ export function ChampFleurySection() {
               Вся система держится на квадратной сетке <strong>10×10</strong> и двух «материнских»
               буквах — <strong>I</strong> и <strong>O</strong>.{' '}
               {renderRef(0, <>Высота штриха <strong>I</strong> равна десяти модулям.</>)}{' '}
-              Тори вписывает в сетку человеческий профиль и{' '}
+              Тори вписывает в сетку человеческий профиль и{' '}
               {renderRef(1, <>фигуру человека с раскинутыми руками внутри <strong>O</strong></>)} и{' '}
               {renderRef(2, <><strong>H</strong>, перекладина ложится точно на пояс.</>)}{' '}
               {renderRef(
@@ -175,7 +177,7 @@ export function ChampFleurySection() {
                   а его падающая тень на земле — нижний горизонтальный штрих.
                 </>,
               )}{' '}
-              В ту же сетку вписывается {renderRef(4, <>человеческий профиль <strong>I</strong></>)}
+              В ту же сетку вписывается {renderRef(4, <>человеческий профиль <strong>I</strong></>)}
             </>,
             <>
               The entire system rests on a <strong>10×10</strong> square grid and two “mother”
@@ -205,6 +207,8 @@ export function ChampFleurySection() {
         <EngravingCards items={engravings} externalActiveIndex={textHoverIndex} />
       </div>
 
+      <MediaCaption sourceKey="champ-fleury-cards" align="full" />
+
       {/* Interactive Champ Fleury type tester with active Construction Grid (ss01) & direct download */}
       <div className="editorial-case__full">
         <TypeTester
@@ -216,7 +220,7 @@ export function ChampFleurySection() {
           defaultText="Champ Fleury"
           defaultSize={88}
           copyright={t(
-            'Champ Fleury, по гравюрам Жоффруа Тори, 1529',
+            'Champ Fleury, по гравюрам Жоффруа Тори, 1529',
             'Champ Fleury, after engravings by Geoffroy Tory, 1529',
           )}
           defaultTracking={-0.04}

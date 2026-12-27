@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Book3D, type Book3DCoverConfig, type Book3DSpread } from './Book3D';
@@ -126,11 +127,13 @@ export function LesOuvrieresSection() {
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Каждый знак составлен из десятков крошечных фигурок муравьёв. Две оси — FRMT (100–900, от французского fourmilière, «муравейник») и wght (100–900) — управляют поведением колонии: муравьи уплотняют контур буквы или рассыпаются по странице живыми цепочками, как в содержании книги на разворотах проекта',
+                    'Каждый знак составлен из десятков крошечных фигурок муравьёв. Две оси — FRMT (100–900, от французского fourmilière, «муравейник») и wght (100–900) — управляют поведением колонии: муравьи уплотняют контур буквы или рассыпаются по странице живыми цепочками, как в содержании книги на разворотах проекта',
                     'Each character is assembled from dozens of tiny ant figures. Two axes — FRMT (100–900, from the French fourmilière, “anthill”) and wght (100–900) — govern the colony’s behavior: the ants pack tightly into the letter’s contour or scatter across the page in living chains, just as they do in the table of contents shown in the project spreads',
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="ouvrieres" />
             </div>
           </div>
         </header>
@@ -146,7 +149,7 @@ export function LesOuvrieresSection() {
           spreadAspect={1400 / 954}
           preloadIndices={preloadAll}
           ariaLabel={t(
-            'Интерактивная 3D-книга Testing Grounds / Seeding Words с использованием шрифта Les Ouvrières (2024)',
+            'Интерактивная 3D-книга Testing Grounds / Seeding Words с использованием шрифта Les Ouvrières (2024)',
             'Interactive 3D book Testing Grounds / Seeding Words set in Les Ouvrières (2024)',
           )}
         />
@@ -166,7 +169,7 @@ export function LesOuvrieresSection() {
           axes={axes}
           features={features}
           copyright="Les Ouvrières © 2024 Laure Azizi"
-          placeholder={t('Наберите цифры или латиницу…', 'Type digits or Latin letters…')}
+          placeholder={t('Наберите цифры или латиницу…', 'Type digits or Latin letters…')}
         />
       </div>
     </section>

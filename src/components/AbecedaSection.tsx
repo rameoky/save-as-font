@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Book3D, type Book3DCoverConfig, type Book3DSpread } from './Book3D';
@@ -75,10 +76,10 @@ export function AbecedaSection() {
                 {t(
                   <>
                     В 1926 году в Праге участники авангардной группы <strong>Devětsil</strong>{' '}
-                    собирают книгу-эксперимент. Поэт Витезслав Незвал пишет стихи про каждую букву,
-                    танцовщица Милча Майерова повторяет их пластикой тела, фотограф Карел Паспа
-                    фиксирует позы на камеру, а дизайнер Карел Тейге монтирует кадры с крупными
-                    литерами и конструктивистской сеткой
+                    собирают книгу-эксперимент. Поэт Витезслав Незвал пишет стихи про каждую букву,
+                    танцовщица Милча Майерова повторяет их пластикой тела, фотограф Карел Паспа
+                    фиксирует позы на камеру, а дизайнер Карел Тейге монтирует кадры с крупными
+                    литерами и конструктивистской сеткой
                   </>,
                   <>
                     In 1926, members of the Prague avant-garde group <strong>Devětsil</strong> put
@@ -91,7 +92,7 @@ export function AbecedaSection() {
               </p>
               <p className="editorial-copy">
                 {t(
-                  'Раньше телесные алфавиты рисовали и гравировали, а здесь в кадре впервые оказывается живой человек в движении',
+                  'Раньше телесные алфавиты рисовали и гравировали, а здесь в кадре впервые оказывается живой человек в движении',
                   'Earlier body alphabets were drawn and engraved; here, for the first time, a living human body in motion enters the frame',
                 )}
               </p>
@@ -114,6 +115,8 @@ export function AbecedaSection() {
           )}
         />
       </div>
+
+      <MediaCaption sourceKey="abeceda" />
     </section>
   );
 }

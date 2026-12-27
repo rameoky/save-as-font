@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Album3D, type Album3DPage } from './Album3D';
@@ -39,7 +40,7 @@ export function MetropolitainesSection() {
                 попадалось на глаза: зверей, анатомию, циркули, дворцы, руины и срубленные деревья.
                 В 1845 году этот метод добрался до массовой печати — и упёрся в потолок
                 буквальности. В XX веке меняется сама площадка для эксперимента. В{' '}
-                <strong>Главе 2</strong> на первый план выходят модуль, материал и среда
+                <strong>Главе 2</strong> на первый план выходят модуль, материал и среда
               </>,
               <>
                 Over four and a half centuries, hand-drawn graphic art turned nearly everything in
@@ -62,7 +63,7 @@ export function MetropolitainesSection() {
           </p>
 
           <div>
-            <p className="editorial-eyebrow">{t('глава 2', 'chapter 2')}</p>
+            <p className="editorial-eyebrow">{t('глава 2', 'chapter 2')}</p>
             <h2 className="editorial-heading" id="chapter-2-heading">
               {t('Началась механика', 'Mechanics began')}
             </h2>
@@ -115,11 +116,13 @@ export function MetropolitainesSection() {
           />
         </figure>
 
+        <MediaCaption sourceKey="metropolitaines-sign" />
+
         {/* Follow-up editorial copy */}
         <div className="editorial-case__followup">
           <p className="editorial-copy">
             {t(
-              'Буквы здесь отлиты из того же металла и по тем же кривым, что перила, фонари и козырьки павильонов: стебли растений, бутоны, прожилки листьев и крылья стрекозы. Вывеска работает как часть самого здания и задаёт единый визуальный код всему городу',
+              'Буквы здесь отлиты из того же металла и по тем же кривым, что перила, фонари и козырьки павильонов: стебли растений, бутоны, прожилки листьев и крылья стрекозы. Вывеска работает как часть самого здания и задаёт единый визуальный код всему городу',
               'Here the letters are cast from the same metal and drawn along the same curves as the railings, lamps, and glass canopies: plant stems, buds, leaf veins, and dragonfly wings. The sign functions as part of the architecture itself, setting a unified visual code for the entire city',
             )}
           </p>
@@ -139,6 +142,8 @@ export function MetropolitainesSection() {
             )}
           />
         </div>
+
+        <MediaCaption sourceKey="metropolitaines-album" />
 
         {/* Interactive Metropolitaines type tester */}
         <div className="editorial-case__full">

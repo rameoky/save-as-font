@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ExpandableMedia } from './ExpandableMedia';
 import { TypeTester } from './TypeTester';
@@ -25,13 +26,13 @@ export function PingPongSection() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'В 1974 году в варшавском Центре печатных шрифтов Эльжбета Кружиньская придумала объёмный шрифт из шаров, цилиндров и изогнутых лент',
+                    'В 1974 году в варшавском Центре печатных шрифтов Эльжбета Кружиньская придумала объёмный шрифт из шаров, цилиндров и изогнутых лент',
                     'In 1974, at Warsaw’s Center for Printing Types, Elżbieta Krużyńska designed a three-dimensional typeface made of spheres, cylinders, and curving ribbons',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Фотонабор того времени умел печатать только чистый чёрный и белый, без серых полутонов. Чтобы сохранить мягкие блики и 3D-объём, Кружиньская вместе с фотографом Зеноном Ренке переснимала буквы через точечный растр (как в газетной печати), подбирая размер и частоту точек. Технический приём стал главным характером шрифта',
+                    'Фотонабор того времени умел печатать только чистый чёрный и белый, без серых полутонов. Чтобы сохранить мягкие блики и 3D-объём, Кружиньская вместе с фотографом Зеноном Ренке переснимала буквы через точечный растр (как в газетной печати), подбирая размер и частоту точек. Технический приём стал главным характером шрифта',
                     'Phototypesetting at the time could reproduce only pure black and white, with no gray halftones. To preserve the soft highlights and 3D volume, Krużyńska and photographer Zenon Renke re-photographed the letters through a halftone dot screen (as in newspaper printing), tuning the size and density of the dots. A technical constraint became the defining character of the typeface',
                   )}
                 </p>
@@ -58,7 +59,7 @@ export function PingPongSection() {
               <img
                 src="/media/ping-pong/poster.webp"
                 alt={t(
-                  'Алфавит Ping Pong (1974) Эльжбеты Кружиньской и Зенона Ренке',
+                  'Алфавит Ping Pong (1974) Эльжбеты Кружиньской и Зенона Ренке',
                   'Ping Pong alphabet (1974) by Elżbieta Krużyńska and Zenon Renke',
                 )}
                 className="editorial-case__spread-img"
@@ -69,6 +70,8 @@ export function PingPongSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="pingpong" />
 
       <div className="editorial-case__full">
         <TypeTester

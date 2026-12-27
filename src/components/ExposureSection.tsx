@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Book3D, type Book3DCoverConfig, type Book3DSpread } from './Book3D';
@@ -141,11 +142,13 @@ export function ExposureSection() {
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'На нуле это спокойная классическая антиква. Уходишь в минус (недодержка) — контуры расплываются, скругляются и слипаются в тяжёлую чёрную массу. Выкручиваешь в плюс (пересвет) — яркий свет съедает тонкие штрихи и стыки и оставляет разорванный трафарет. Физика тёмной комнаты и фотоплёнки воссоздана внутри векторного шрифта',
+                    'На нуле это спокойная классическая антиква. Уходишь в минус (недодержка) — контуры расплываются, скругляются и слипаются в тяжёлую чёрную массу. Выкручиваешь в плюс (пересвет) — яркий свет съедает тонкие штрихи и стыки и оставляет разорванный трафарет. Физика тёмной комнаты и фотоплёнки воссоздана внутри векторного шрифта',
                     'At zero, it is a calm, classical serif. Pull it into the minus (underexposure), and the contours bleed, round off, and fuse into a heavy black mass. Push it into the plus (overexposure), and bright light eats away thin strokes and joints, leaving a fractured stencil behind. Darkroom and film physics recreated inside a vector font',
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="exposure" />
             </div>
           </div>
         </header>
@@ -161,7 +164,7 @@ export function ExposureSection() {
           spreadAspect={1.6}
           preloadIndices={preloadAll}
           ariaLabel={t(
-            'Интерактивная 3D-книга homesickness 02 с использованием шрифта Exposure (2022)',
+            'Интерактивная 3D-книга homesickness 02 с использованием шрифта Exposure (2022)',
             'Interactive 3D book homesickness 02 set in Exposure (2022)',
           )}
         />

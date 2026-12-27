@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ExpandableMedia } from './ExpandableMedia';
 import { GoertekTester } from './GoertekTester';
@@ -23,13 +24,13 @@ export function GoertekSection() {
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'В 2017–2018 годах датская студия Kontrapunkt вместе с японским Nippon Design Center сделали звукочувствительный шрифт для китайского производителя акустики Goertek',
+                    'В 2017–2018 годах датская студия Kontrapunkt вместе с японским Nippon Design Center сделали звукочувствительный шрифт для китайского производителя акустики Goertek',
                     'In 2017–2018, Danish studio Kontrapunkt and Japan’s Nippon Design Center created a sound-reactive typeface for Chinese acoustics manufacturer Goertek',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Вариативные буквы работают на экранах и в навигации R&D-центра компании в Циндао. Датчики ловят окружающий шум, и шрифт в реальном времени вибрирует — меняет толщину и размах штрихов вслед за громкостью и частотой звука',
+                    'Вариативные буквы работают на экранах и в навигации R&D-центра компании в Циндао. Датчики ловят окружающий шум, и шрифт в реальном времени вибрирует — меняет толщину и размах штрихов вслед за громкостью и частотой звука',
                     'The variable letters run across screens and wayfinding inside the company’s R&D center in Qingdao. Sensors pick up ambient noise, making the type vibrate in real time—shifting stroke weight and amplitude with volume and frequency',
                   )}
                 </p>
@@ -57,7 +58,7 @@ export function GoertekSection() {
               <img
                 src="/media/goertek/specimen.svg"
                 alt={t(
-                  'Спесимен шрифта Goertek (2017–2018): Light, Regular, Bold, Hard и Soft альтернативы',
+                  'Спесимен шрифта Goertek (2017–2018): Light, Regular, Bold, Hard и Soft альтернативы',
                   'Goertek typeface specimen (2017–2018): Light, Regular, Bold, Hard, and Soft alternates',
                 )}
                 className="editorial-case__spread-img"
@@ -68,6 +69,8 @@ export function GoertekSection() {
           )}
         </ExpandableMedia>
       </figure>
+
+      <MediaCaption sourceKey="goertek" />
 
       {/* Interactive audio-reactive Goertek tester (no font download) */}
       <div className="editorial-case__full">

@@ -18,19 +18,19 @@ export function HyphaSection() {
               Hypha
             </h3>
             <p className="editorial-case__author">
-              {t('Pentagram и Counterpoint Studio', 'Pentagram and Counterpoint Studio')}
+              {t('Pentagram и Counterpoint Studio', 'Pentagram and Counterpoint Studio')}
             </p>
             <div className="editorial-case__body">
               <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                 <p className="editorial-copy">
                   {t(
-                    'В 2020 году студии Pentagram и Counterpoint Studio сделали генеративный инструмент Hypha для выставки Mushrooms: The Art, Design and Future of Fungi в лондонском Somerset House',
+                    'В 2020 году студии Pentagram и Counterpoint Studio сделали генеративный инструмент Hypha для выставки Mushrooms: The Art, Design and Future of Fungi в лондонском Somerset House',
                     'In 2020, Pentagram and Counterpoint Studio built Hypha—a generative tool for the exhibition Mushrooms: The Art, Design and Future of Fungi at Somerset House in London',
                   )}
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Морфогенетический алгоритм симулирует рост грибного мицелия: из базовых очертаний буквы во все стороны прорастают и ветвятся тонкие нити. Биология, которую Йелте ван Аббема и Бьёрн Карманн выращивали годами вживую, здесь впервые целиком переезжает в быстрый цифровой алгоритм',
+                    'Морфогенетический алгоритм симулирует рост грибного мицелия: из базовых очертаний буквы во все стороны прорастают и ветвятся тонкие нити. Биология, которую Йелте ван Аббема и Бьёрн Карманн выращивали годами вживую, здесь впервые целиком переезжает в быстрый цифровой алгоритм',
                     'A morphogenetic algorithm simulates the growth of fungal mycelium, sprouting and branching delicate filaments outward from each letter’s base contour. Biology that Jelte van Abbema and Bjørn Karmann spent years cultivating by hand moves entirely into a fast digital algorithm',
                   )}
                 </p>

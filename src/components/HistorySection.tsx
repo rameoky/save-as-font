@@ -37,9 +37,9 @@ export function HistorySection() {
           </p>
 
           <div>
-            <p className="editorial-eyebrow">{t('глава 3', 'chapter 3')}</p>
+            <p className="editorial-eyebrow">{t('глава 3', 'chapter 3')}</p>
             <h2 className="editorial-heading" id="chapter-3-heading">
-              {t('Время и звук', 'Time and Sound')}
+              {t('Время и звук', 'Time and Sound')}
             </h2>
           </div>
         </div>
@@ -60,13 +60,13 @@ export function HistorySection() {
                 <div className="editorial-copy-stack" style={{ marginTop: 0 }}>
                   <p className="editorial-copy">
                     {t(
-                      'В 2008 году Питер Билак собрал History — систему из 21 отдельного шрифта-слоя на одном общем скелете римских прописных',
+                      'В 2008 году Питер Билак собрал History — систему из 21 отдельного шрифта-слоя на одном общем скелете римских прописных',
                       'In 2008, Peter Biľak created History—a system of 21 separate font layers built on a single shared skeleton of Roman capitals',
                     )}
                   </p>
                   <p className="editorial-copy">
                     {t(
-                      'Каждый слой отвечает за свою эпоху или приём. Их накладывают друг на друга прямо поверх одного текста, получая тысячи комбинаций. Типографика работает как конструктор слоёв в графическом редакторе',
+                      'Каждый слой отвечает за свою эпоху или приём. Их накладывают друг на друга прямо поверх одного текста, получая тысячи комбинаций. Типографика работает как конструктор слоёв в графическом редакторе',
                       'Each layer represents a distinct era or typographic technique. Stacked directly on top of the same text, they generate thousands of combinations. Typography operates like a layer builder inside a graphics editor',
                     )}
                   </p>

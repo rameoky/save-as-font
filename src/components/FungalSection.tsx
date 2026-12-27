@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Book3D, type Book3DCoverConfig, type Book3DSpread } from './Book3D';
@@ -10,17 +11,17 @@ export function FungalSection() {
     () => [
       {
         id: 'fungal-01',
-        label: t('Разворот 1 · Structure', 'Spread 1 · Structure'),
+        label: t('Разворот 1 · Structure', 'Spread 1 · Structure'),
         src: '/media/fungal/spread_01.webp',
       },
       {
         id: 'fungal-02',
-        label: t('Разворот 2 · Cell wall', 'Spread 2 · Cell wall'),
+        label: t('Разворот 2 · Cell wall', 'Spread 2 · Cell wall'),
         src: '/media/fungal/spread_02.webp',
       },
       {
         id: 'fungal-03',
-        label: t('Разворот 3 · Chitin', 'Spread 3 · Chitin'),
+        label: t('Разворот 3 · Chitin', 'Spread 3 · Chitin'),
         src: '/media/fungal/spread_03.webp',
       },
     ],
@@ -62,7 +63,7 @@ export function FungalSection() {
         <div className="editorial-bridge__content">
           <p className="editorial-copy">
             {t(
-              'В 2020-е вариативные оси становятся повседневным инструментом: вместо обычной жирности и ширины дизайнеры вешают на ползунки рост грибницы, выдержку света, эквалайзер голоса, рой муравьёв и девять пэдов барабанной установки. А к 2026 году история замыкает 600-летний круг и снова возвращается к человеческому телу и объектам на улице',
+              'В 2020-е вариативные оси становятся повседневным инструментом: вместо обычной жирности и ширины дизайнеры вешают на ползунки рост грибницы, выдержку света, эквалайзер голоса, рой муравьёв и девять пэдов барабанной установки. А к 2026 году история замыкает 600-летний круг и снова возвращается к человеческому телу и объектам на улице',
               'In the 2020s, variable axes become an everyday tool: instead of ordinary weight and width, designers map sliders to mycelium growth, light exposure, voice equalization, a colony of ants, and nine pads of a drum kit. By 2026, the story closes a 600-year circle and returns once again to the human body and objects in the street',
             )}
           </p>
@@ -78,7 +79,7 @@ export function FungalSection() {
           </p>
 
           <div>
-            <p className="editorial-eyebrow">{t('глава 4', 'chapter 4')}</p>
+            <p className="editorial-eyebrow">{t('глава 4', 'chapter 4')}</p>
             <h2 className="editorial-heading" id="chapter-4-heading">
               {t('Круг замкнулся', 'Full circle')}
             </h2>
@@ -105,8 +106,7 @@ export function FungalSection() {
                     {t(
                       <>
                         Парижская студия <strong>Velvetyne</strong> выпустила <strong>Fungal</strong>{' '}
-                        под открытой лицензией OFL — его может скачать и подключить в браузере кто
-                        угодно
+                        под открытой лицензией OFL — его может скачать и подключить в браузере кто угодно
                       </>,
                       <>
                         Parisian collective <strong>Velvetyne</strong> released <strong>Fungal</strong>{' '}
@@ -117,11 +117,13 @@ export function FungalSection() {
                   </p>
                   <p className="editorial-copy">
                     {t(
-                      'Внутри файла две вариативные оси: grow (0–1000) и THCK (0–1000). На нуле буквы держат строгий контур, а по мере движения ползунка по краям прорастают и сплетаются мягкие нити мицелия. Биологический рост окончательно упаковался в стандартный файл .ttf',
+                      'Внутри файла две вариативные оси: grow (0–1000) и THCK (0–1000). На нуле буквы держат строгий контур, а по мере движения ползунка по краям прорастают и сплетаются мягкие нити мицелия. Биологический рост окончательно упаковался в стандартный файл .ttf',
                       'Inside the file are two variable axes: grow (0–1000) and THCK (0–1000). At zero, the letters hold a crisp outline; as you move the slider, soft mycelium filaments sprout and intertwine along the edges. Biological growth has finally been packaged into a standard .ttf file',
                     )}
                   </p>
                 </div>
+
+      <MediaCaption sourceKey="fungal" />
               </div>
             </div>
           </header>

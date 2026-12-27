@@ -1,3 +1,4 @@
+import { MediaCaption } from './MediaCaption';
 import { useMemo } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { SpreadGallery, type SpreadGalleryItem } from './SpreadGallery';
@@ -11,7 +12,7 @@ export function RajolaSection() {
         id: 'rajola-cafe',
         src: '/media/rajola/01_cafe.webp',
         alt: t(
-          'Шестигранная напольная плитка в кафе и плакат шрифта Rajola® — FOUNTAIN / CAFÉ',
+          'Шестигранная напольная плитка в кафе и плакат шрифта Rajola® — FOUNTAIN / CAFÉ',
           'Hexagonal café floor tile and Rajola® type poster — FOUNTAIN / CAFÉ',
         ),
         fit: 'contain',
@@ -31,7 +32,7 @@ export function RajolaSection() {
         id: 'rajola-cities',
         src: '/media/rajola/03_cities.webp',
         alt: t(
-          'Контрастный плакат Rajola® со сплошной и трафаретной версиями шрифта',
+          'Контрастный плакат Rajola® со сплошной и трафаретной версиями шрифта',
           'High-contrast Rajola® poster showing solid and stencil cuts',
         ),
         fit: 'contain',
@@ -41,7 +42,7 @@ export function RajolaSection() {
         id: 'rajola-mediterrani',
         src: '/media/rajola/04_mediterrani.webp',
         alt: t(
-          'Редакционный коллаж MEDITERRANI со шрифтом Rajola®',
+          'Редакционный коллаж MEDITERRANI со шрифтом Rajola®',
           'Editorial collage MEDITERRANI set in Rajola®',
         ),
         fit: 'contain',
@@ -51,7 +52,7 @@ export function RajolaSection() {
         id: 'rajola-amalfi',
         src: '/media/rajola/05_amalfi.webp',
         alt: t(
-          'Архитектурный постер AMALFI со шрифтом Rajola®',
+          'Архитектурный постер AMALFI со шрифтом Rajola®',
           'Architectural poster AMALFI set in Rajola®',
         ),
         fit: 'contain',
@@ -61,7 +62,7 @@ export function RajolaSection() {
         id: 'rajola-palmeras',
         src: '/media/rajola/06_palmeras.webp',
         alt: t(
-          'Постер PALMERAS с трафаретным начертанием Rajola®',
+          'Постер PALMERAS с трафаретным начертанием Rajola®',
           'PALMERAS poster set in the stencil cut of Rajola®',
         ),
         fit: 'contain',
@@ -71,7 +72,7 @@ export function RajolaSection() {
         id: 'rajola-ceramica',
         src: '/media/rajola/07_ceramica.webp',
         alt: t(
-          'Постер CERÁMICA с набором Rajola®',
+          'Постер CERÁMICA с набором Rajola®',
           'CERÁMICA poster set in Rajola®',
         ),
         fit: 'contain',
@@ -113,11 +114,13 @@ export function RajolaSection() {
                 </p>
                 <p className="editorial-copy">
                   {t(
-                    'Углы, стыки и узкие зазоры между плитками напрямую задают форму каждого знака в сплошной и трафаретной версиях. Вслед за дворцами Штейнгрубера (1773) и чугуном Гимара (1900) городская поверхность снова становится готовой шрифтовой сеткой',
+                    'Углы, стыки и узкие зазоры между плитками напрямую задают форму каждого знака в сплошной и трафаретной версиях. Вслед за дворцами Штейнгрубера (1773) и чугуном Гимара (1900) городская поверхность снова становится готовой шрифтовой сеткой',
                     'The angles, joints, and narrow grout gaps between tiles directly define the shape of every glyph in both solid and stencil versions. Following Steingruber’s palaces (1773) and Guimard’s cast iron (1900), an urban surface once again becomes a ready-made typographic grid',
                   )}
                 </p>
               </div>
+
+      <MediaCaption sourceKey="rajola" />
             </div>
           </div>
         </header>
